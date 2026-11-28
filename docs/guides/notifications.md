@@ -113,3 +113,7 @@ d'effet avant de publier. Envoyer `PATCH /api/sovereignty-events` avec
 Les actualités publiées apparaissent dans le panneau dépliable de l'onglet
 Applications. Les libellés et les dates suivent la langue de l'interface. Les
 titres et résumés sont rédigés en français.
+
+La cloche affiche aussi les actualités générales publiées, même sans application
+suivie. Elles sont triées par date de publication et conservent un lien vers la
+source. Elles ne comptent pas dans le bilan des notes et événements d’applications.

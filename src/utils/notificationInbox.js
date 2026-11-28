@@ -53,6 +53,7 @@ const isoDay = (time) => new Date(time).toISOString().slice(0, 10);
  * Éléments de la boîte de réception, du plus récent au plus ancien.
  * @param {{
  *   events?: object[],        réponse de GET /api/app-events?since=…
+ *   sovereigntyEvents?: object[], réponse de GET /api/sovereignty-events
  *   gradeChanges?: object[],  réponse de GET /api/apps?grade_changes_since=…
  *   myAppIds: Set<string>|string[],
  *   migrations?: object[],    voir buildMigrationSync (parcours en cours)
@@ -62,7 +63,7 @@ const isoDay = (time) => new Date(time).toISOString().slice(0, 10);
  * @returns {Array<{key: string, kind: string, appId: string|null, appName: string, date: string,
  *   impact: 'negative'|'neutral'|'positive', priority: number, data: object}>}
  */
-export function buildInboxItems({ events, gradeChanges, myAppIds, migrations, nativeHistory, now = Date.now() }) {
+export function buildInboxItems({ events, sovereigntyEvents, gradeChanges, myAppIds, migrations, nativeHistory, now = Date.now() }) {
   const mine = new Set([...(myAppIds || [])].map(String));
   const items = [];
 
@@ -77,6 +78,24 @@ export function buildInboxItems({ events, gradeChanges, myAppIds, migrations, na
       impact: e.impact,
       priority: eventPriority(e),
       data: { type: e.type, severity: e.severity, title: e.title, summary: e.summary, sourceUrl: e.sourceUrl, eventDate: e.date },
+    });
+  }
+
+  for (const event of sovereigntyEvents || []) {
+    if (!event?.id || !event.title || !event.publishedAt) continue;
+    items.push({
+      key: `sovereignty:${event.id}`,
+      kind: 'sovereignty',
+      appId: null,
+      appName: '',
+      date: String(event.publishedAt).slice(0, 10),
+      impact: 'neutral',
+      priority: PRIORITY.EVENT_NEUTRAL,
+      data: {
+        title: event.title,
+        summary: event.summary,
+        sourceUrl: /^https:\/\//i.test(event.sourceUrl || '') ? event.sourceUrl : null,
+      },
     });
   }
 

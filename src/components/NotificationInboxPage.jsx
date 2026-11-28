@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   ChevronLeft, Bell, TrendingDown, TrendingUp, AlertTriangle, Sparkles, Info, Route, PartyPopper,
-  Smartphone, CalendarDays, ExternalLink, ChevronRight, Settings, ShieldCheck, BellOff, Lightbulb,
+  Smartphone, CalendarDays, ExternalLink, ChevronRight, Settings, ShieldCheck, BellOff, Lightbulb, Newspaper,
 } from 'lucide-react';
 import ScoreIndicator from './ui/ScoreIndicator';
 import { isDigestEmpty } from '../utils/notificationInbox';
@@ -20,6 +20,7 @@ const TONES = {
 
 function iconFor(item) {
   switch (item.kind) {
+    case 'sovereignty': return Newspaper;
     case 'grade': return item.impact === 'positive' ? TrendingUp : TrendingDown;
     case 'event': return item.impact === 'negative' ? AlertTriangle : item.impact === 'positive' ? Sparkles : Info;
     case 'migration': case 'migrationAltInstalled': return Route;
@@ -44,6 +45,8 @@ function describe(item) {
         text: t(up ? 'inbox.gradeUpBody' : 'inbox.gradeDownBody'),
       };
     }
+    case 'sovereignty':
+      return { label: t('main.sovereigntyNews.title'), title: data.title, text: data.summary };
     case 'event':
       return { label: `${t(`inbox.event.${data.type}`)} · ${item.appName}`, title: data.title, text: data.summary };
     case 'migration':
@@ -88,7 +91,7 @@ const InboxItem = ({ item, unread, onOpenApp }) => {
           <Icon size={16} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+          <p className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
             {unread && <span className="text-indigo-600">{t('inbox.unread')} ·</span>}
             {label && <span>{label} ·</span>}
             <span>{formatDay(item.date)}</span>
@@ -112,7 +115,7 @@ const InboxItem = ({ item, unread, onOpenApp }) => {
                 {isMigration ? t('inbox.resume') : t('inbox.seeApp')}
               </button>
             )}
-            {item.kind === 'event' && item.data.sourceUrl && (
+            {['event', 'sovereignty'].includes(item.kind) && item.data.sourceUrl && (
               <a
                 href={item.data.sourceUrl}
                 target="_blank"
