@@ -539,7 +539,7 @@ const App = () => {
         <Header
           onOpenStorageManager={() => setShowStorageManager(true)}
           onShowLandingPage={() => setShowLandingPage(true)}
-          onOpenInbox={() => { notifications.refreshNative(); setShowInbox(true); }}
+          onOpenInbox={() => { notifications.refreshNative(); notifications.refreshInbox(); setShowInbox(true); }}
           unreadCount={notifications.unreadCount}
         />
 

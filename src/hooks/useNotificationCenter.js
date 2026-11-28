@@ -26,8 +26,8 @@ const EVENTS_CACHE_TTL = 5 * 60 * 1000;
  * Centre de notifications (web et APK) : boîte de réception de la cloche du header, et
  * synchronisation du moteur de notifications Android (NotificationEngineWorker).
  *
- * - Deux requêtes publiques, les mêmes pour tous (événements et changements de note des
- *   90 derniers jours) ; le tri entre « mes apps » et le reste se fait sur l'appareil.
+ * - Les actualités générales sont publiques, même sans sélection d'apps. Les événements
+ *   et changements de note des apps sont filtrés sur l'appareil.
  * - Sur l'APK : réglages et parcours de migration en cours transmis au natif, historique
  *   des notifications envoyées (installations, migrations terminées, bilans) relu pour la
  *   boîte de réception, migrations détectées comme terminées remontées via onMigrationsCompleted.
@@ -43,6 +43,7 @@ export const useNotificationCenter = ({
   myApps, ready, myAppsList, isMyAppsTab, migratedApps, catalogApps, settings, onMigrationsCompleted,
 }) => {
   const [events, setEvents] = useState(null);
+  const [sovereigntyEvents, setSovereigntyEvents] = useState(null);
   const [gradeChanges, setGradeChanges] = useState(null);
   const [nativeHistory, setNativeHistory] = useState([]);
   const [migrations, setMigrations] = useState(null);
@@ -56,6 +57,19 @@ export const useNotificationCenter = ({
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
+
+  const refreshInbox = useCallback(() => setRefreshTick(tick => tick + 1), []);
+  useEffect(() => {
+    if (!ready) return undefined;
+    let cancelled = false;
+    cachedFetchJSON(`${API_URL}/sovereignty-events`, { ttl: EVENTS_CACHE_TTL })
+      .then(data => {
+        if (!cancelled && data?.success && Array.isArray(data.events)) setSovereigntyEvents(data.events);
+      })
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setSovereigntyEvents(previous => previous ?? []); });
+    return () => { cancelled = true; };
+  }, [ready, refreshTick]);
 
   // Données publiques : au lancement et à chaque retour dans l'app (caches 5 min / 1 h)
   useEffect(() => {
@@ -117,11 +131,11 @@ export const useNotificationCenter = ({
   }, [ready, hasApps, settings.events, settings.installs, settings.migrationReminders, settings.digest, migrations]);
 
   const items = useMemo(() => buildInboxItems({
-    events, gradeChanges, myAppIds: myApps, migrations, nativeHistory,
-  }), [events, gradeChanges, myApps, migrations, nativeHistory]);
+    events, sovereigntyEvents, gradeChanges, myAppIds: myApps, migrations, nativeHistory,
+  }), [events, sovereigntyEvents, gradeChanges, myApps, migrations, nativeHistory]);
 
   // Premier passage : ce qui existe déjà est considéré comme lu (pas de badge « 12 » d'emblée)
-  const loaded = events !== null && gradeChanges !== null;
+  const loaded = sovereigntyEvents !== null && (!hasApps || (events !== null && gradeChanges !== null));
   useEffect(() => {
     if (state || !loaded) return;
     const first = initialInboxState(items);
@@ -140,7 +154,7 @@ export const useNotificationCenter = ({
     setState(next);
   }, [state, unread]);
 
-  return { items, unreadKeys, unreadCount: unread.length, digest, markAllRead, refreshNative };
+  return { items, unreadKeys, unreadCount: unread.length, digest, markAllRead, refreshNative, refreshInbox };
 };
 
 export default useNotificationCenter;

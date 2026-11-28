@@ -149,3 +149,16 @@ test('buildInboxItems : la cloche reprend chaque notification reçue, sans doubl
   assert.equal(nudge.data.title, 'WhatsApp est noté D');
   assert.equal(items.find(i => i.key === 'grade:s:2026-11-12:A').native, undefined); // version web, plus riche
 });
+
+test('actualités générales visibles sans app suivie, triées par publication', () => {
+  const sovereigntyEvents = [
+    { id: '1', title: 'Ariane', date: '2026-11-17', publishedAt: '2026-11-19 08:30:00', sourceUrl: 'https://www.numerique.gouv.fr/' },
+    { id: '2', title: 'Brouillon', date: '2026-11-19', publishedAt: null },
+  ];
+  const input = { events: [event()], sovereigntyEvents };
+  const items = buildInboxItems(input);
+  assert.deepEqual(items.map(({ key, date }) => [key, date]), [['sovereignty:1', '2026-11-19']]);
+  assert.equal(items[0].data.sourceUrl, sovereigntyEvents[0].sourceUrl);
+  assert.ok(isDigestEmpty(buildMonthlyDigest(items, NOW)));
+  assert.deepEqual(buildInboxItems({ ...input, myAppIds: ['w'] }).map(item => item.key), ['sovereignty:1', 'event:1']);
+});
