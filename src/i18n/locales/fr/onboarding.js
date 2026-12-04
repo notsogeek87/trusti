@@ -17,7 +17,7 @@ export default {
     f3Body: "Scores basés sur 12 critères objectifs",
     scale: "Échelle des notes",
     start: "Commencer l'exploration",
-    learnMore: "En savoir plus sur le TrustiScore",
+    learnMore: "En savoir plus sur Trusti",
     organisations: "Organisations",
     basis: "Basé sur 12 critères : RGPD, Cloud Act, Open Source, Localisation des données, et plus encore.",
     legalNav: "Informations légales",
