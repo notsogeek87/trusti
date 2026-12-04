@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, ArrowRight, Lock, Globe, Eye, CheckCircle, BookOpen, X, Building2, Smartphone } from 'lucide-react';
 import { GRADE_INFO } from '../constants/grades';
+import { isNativeAndroid } from '../utils/platform';
 import { STANDALONE_URLS } from '../utils/standalonePage';
 import HostingCredit from './ui/HostingCredit';
 import { t } from '../i18n/index.js';
@@ -54,15 +55,17 @@ const LandingPage = ({ onClose }) => {
                 <ArrowRight size={18} className="text-indigo-100 group-hover:translate-x-1 transition-transform" />
               </a>
 
-              <a
-                href="https://play.google.com/store/apps/details?id=eu.trusti.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full mt-3 bg-slate-800 hover:bg-slate-700 border-2 border-slate-700 hover:border-slate-500 text-white font-bold py-4 px-6 rounded-2xl transition-colors flex items-center justify-center gap-2"
-              >
-                <Smartphone size={20} aria-hidden="true" />
-                Google Play
-              </a>
+              {!isNativeAndroid && (
+                <a
+                  href="https://play.google.com/store/apps/details?id=eu.trusti.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full mt-3 bg-slate-800 hover:bg-slate-700 border-2 border-slate-700 hover:border-slate-500 text-white font-bold py-4 px-6 rounded-2xl transition-colors flex items-center justify-center gap-2"
+                >
+                  <Smartphone size={20} aria-hidden="true" />
+                  Google Play
+                </a>
+              )}
             </div>
 
             {/* Fonctionnalités clés */}
