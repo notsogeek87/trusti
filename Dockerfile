@@ -12,6 +12,7 @@ RUN npm run build
 FROM node:22-alpine3.24
 WORKDIR /app
 ENV NODE_ENV=production
+ENV GEO_BLOCK_COUNTRIES=CN,HK,SG
 # Les versions minimales correspondent au rapport Hyperfluid.
 RUN apk upgrade --no-cache \
  && apk add --no-cache 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
