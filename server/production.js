@@ -6,6 +6,7 @@ dotenv.config();
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { createGeoBlock } from './geo-block.js';
 import { pickDriver, resolveDatabaseUrl } from './database/sql.js';
 import { createRateLimiter, createApiCache } from './protection.js';
 import { mountMcp } from './mcp.js';
@@ -31,6 +32,7 @@ const app = express();
 app.disable('x-powered-by');
 // Derrière le proxy d'entrée Hyperfluid : req.ip = adresse du visiteur (dernier saut ajouté).
 app.set('trust proxy', 1);
+app.use(createGeoBlock(['app.trusti-score.eu']));
 app.use(express.json({ limit: '100kb' }));
 
 // Anciens domaines : renvoyés vers l'adresse officielle, en gardant le chemin et
