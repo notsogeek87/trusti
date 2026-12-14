@@ -124,6 +124,11 @@ app.use('/api', (req, res) => {
   res.status(404).json({ success: false, error: 'Not found' });
 });
 
+// Le guide est désormais publié sur le site éditorial.
+app.get('/avocats.html', (_req, res) =>
+  res.redirect(301, 'https://trusti-score.eu/articles/messagerie-securisee-avocats')
+);
+
 // Fichiers statiques : assets hachés mis en cache longtemps, le reste non.
 app.use(
   express.static(distDir, {
