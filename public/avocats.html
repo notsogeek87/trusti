@@ -32,13 +32,21 @@ legend{font-weight:650;padding:0;margin-bottom:10px}
 label,.apps a{display:inline-block;padding:10px 13px;border:1px solid #bdceda;border-radius:10px;cursor:pointer;margin:0 4px 5px 0}
 label:has(:checked),.apps a:hover{background:#d6f7ee;border-color:#087568}
 input{accent-color:#07655b;margin:0 6px 0 0}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;margin-bottom:16px}
-.apps a{text-decoration:none}
-.apps a:after{content:" ↗";float:right}
+.apps{margin:18px 0}
+.apps h3{margin:20px 0 4px;font-size:19px}
+.apps p{font-size:15px;margin-bottom:10px}
+.apps a{display:flex;align-items:center;gap:12px;text-decoration:none;margin:0 0 6px}
+.apps a:after{content:"↗";margin-left:auto}
+.grade{display:grid;place-items:center;min-width:36px;height:36px;border-radius:10px;font-weight:800;background:#eff5f8;color:#142734}
+[data-grade=A]{background:#006837;color:white}
+[data-grade=B]{background:#8dc63f}
+[data-grade=C]{background:#fbb03b}
+[data-grade=D]{background:#f7931e}
+[data-grade=E]{background:#c1272d;color:white}
 small,footer{font-size:15px}
 #progress{color:#096758;font-weight:bold}
 li{margin-bottom:14px}
-@media(max-width:500px){body{font-size:16px}header,main,footer{padding:14px}label{padding:10px}.apps{grid-template-columns:1fr 1fr}.apps a{padding:9px;font-size:15px}}
+@media(max-width:500px){body{font-size:16px}header,main,footer{padding:14px}label{padding:10px}.apps a{padding:9px;font-size:15px}}
 @media print{body{background:white;font-size:11pt}header,section,footer{padding:0}article,#catalogue,#quiz,.actions,header>a:last-child{display:none}li{break-inside:avoid}a{color:inherit}}
 </style>
 </head>
@@ -52,7 +60,7 @@ li{margin-bottom:14px}
 <p class="kicker">Guide pratique · Avocats</p>
 <h1>Votre messagerie protège-t-elle le secret professionnel&nbsp;?</h1>
 <p>Faites le point sur les accès, les garanties de votre prestataire et les pratiques du cabinet. En six questions, préparez un plan d’action à imprimer.</p>
-<div class="actions"><a class="start" href="#quiz">Faire le diagnostic ↓</a><a href="#catalogue">Consulter les fiches Trusti</a></div>
+<div class="actions"><a class="start" href="#quiz">Faire le diagnostic ↓</a><a href="#catalogue">Comparer les messageries</a></div>
 </article>
 <section>
 <h2>Ce que prévoit le texte adopté par le CNB</h2>
@@ -78,22 +86,79 @@ li{margin-bottom:14px}
 <div class="actions"><button id="print">Imprimer ou enregistrer en PDF</button><a href="#quiz">Modifier mes réponses</a></div>
 </section>
 <section id="catalogue">
-<h2>Retrouvez votre messagerie dans Trusti</h2>
-<p>Trusti évalue les applications et vous aide à comparer leurs pratiques de protection des données. Ouvrez une fiche pour consulter les critères de notation et découvrir des alternatives.</p>
+<h2>Quelle messagerie examiner en priorité ?</h2>
+<p>Commencez par les services les mieux notés, puis vérifiez que leur offre professionnelle répond aux besoins du cabinet. Trusti classe ces six applications de A à E selon ses critères de souveraineté numérique et de protection des données. À note égale, les noms suivent l’ordre alphabétique.</p>
+<small id="source" role="status">Notes Trusti du 14 décembre 2026</small>
 <div class="apps">
-<a href="https://app.trusti-score.eu/?app=1769803097037">Gmail</a>
-<a href="https://app.trusti-score.eu/?app=outlook">Outlook</a>
-<a href="https://app.trusti-score.eu/?app=1769541460710">Proton Mail</a>
-<a href="https://app.trusti-score.eu/?app=tutanota">Tuta Mail</a>
-<a href="https://app.trusti-score.eu/?app=1769804133553">Infomaniak Mail</a>
-<a href="https://app.trusti-score.eu/?app=mailo">Mailo</a>
+<h3>À examiner en priorité</h3>
+<p>Demandez une démonstration de la gestion des accès et de la récupération des messages.</p>
+<a href="https://app.trusti-score.eu/?app=tutanota"><span class="grade" data-grade="A">A</span>Tuta Mail</a>
+<h3>Alternatives à comparer</h3>
+<p>Comparez les contrats, les lieux de traitement et les possibilités d’export avant de choisir.</p>
+<a href="https://app.trusti-score.eu/?app=1769804133553"><span class="grade" data-grade="B">B</span>Infomaniak Mail</a>
+<a href="https://app.trusti-score.eu/?app=mailo"><span class="grade" data-grade="B">B</span>Mailo</a>
+<a href="https://app.trusti-score.eu/?app=1769541460710"><span class="grade" data-grade="B">B</span>Proton Mail</a>
+<h3>Points de vigilance</h3>
+<p>Pour un nouveau cabinet, examinez d’abord les options mieux notées. Si vous utilisez déjà ce service, consultez sa fiche et vérifiez les garanties de votre contrat avant de décider d’une migration.</p>
+<a href="https://app.trusti-score.eu/?app=1769803097037"><span class="grade" data-grade="D">D</span>Gmail</a>
+<a href="https://app.trusti-score.eu/?app=outlook"><span class="grade" data-grade="D">D</span>Outlook</a>
 </div>
+<p>Chaque lien ouvre la fiche Trusti. Une note élevée ne garantit pas la conformité au RIN.</p>
 <p>Le logiciel de lecture et l’hébergeur peuvent être différents. Par exemple, si vous lisez vos courriels dans Outlook, vérifiez aussi qui héberge votre boîte. Le Trusti Score ne couvre pas les réglages de votre cabinet.</p>
 <div class="actions"><a href="https://app.trusti-score.eu/">Explorer le catalogue Trusti ↗</a><a href="https://trusti-score.eu/">Comprendre le Trusti Score ↗</a></div>
 </section>
 </main>
 <footer>Guide indépendant proposé par <a href="https://app.trusti-score.eu/">Trusti</a>. Les recommandations pratiques relèvent de Trusti et n’engagent pas le CNB.</footer>
 <script>
+// Les liens et notes datées restent lisibles sans JavaScript ou en cas de panne.
+async function refreshGrades() {
+  const catalogue = document.querySelector('.apps');
+  const source = document.querySelector('#source');
+  const links = [...catalogue.querySelectorAll('a')];
+  const groups = [...catalogue.querySelectorAll('h3')].map(title => ({
+    title, tip: title.nextElementSibling, entries: []
+  }));
+  const id = link => new URL(link.href).searchParams.get('app');
+  try {
+    const response = await fetch('/api/apps?ids=' + links.map(id).join(','), {
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error();
+    const {apps} = await response.json();
+    const grades = new Map(apps.map(app => [String(app.id), app.grade]));
+    for (const link of links) {
+      const grade = grades.get(id(link));
+      const group = grade === 'A' ? 0 : grade === 'B' ? 1 : 2;
+      groups[group].entries.push({link, grade: /^[A-E]$/.test(grade) ? grade : null});
+    }
+    const missing = [];
+    const result = document.createDocumentFragment();
+    for (const {title, tip, entries} of groups) {
+      const ranked = entries.filter(entry => entry.grade);
+      if (ranked.length) result.append(title, tip);
+      for (const {link, grade} of entries) {
+        const badge = link.querySelector('.grade');
+        badge.dataset.grade = grade || '';
+        badge.textContent = grade || '–';
+        if (!grade) missing.push(link);
+      }
+      ranked.sort((a,b) => a.grade.localeCompare(b.grade) ||
+        a.link.textContent.localeCompare(b.link.textContent, 'fr'));
+      for (const {link} of ranked) result.append(link);
+    }
+    if (missing.length) {
+      const title = document.createElement('h3');
+      title.textContent = 'Note indisponible';
+      result.append(title, ...missing);
+    }
+    catalogue.replaceChildren(result);
+    source.textContent = 'Notes du catalogue Trusti · De A (meilleure note) à E';
+  } catch {
+    source.textContent += ' · Actualisation indisponible';
+  }
+}
+refreshGrades();
+
 const checks = [
   ['Chaque personne utilise-t-elle un accès individuel avec double authentification ?',
    'Activez un second facteur et remplacez les mots de passe partagés par des délégations nominatives.'],
