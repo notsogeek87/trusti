@@ -1,4 +1,1 @@
-Nowości:
-• Filtry zaawansowane: aplikacje poza CLOUD Act, z danymi w UE, szanujące prywatność, open source lub certyfikowane. Ikona obok wyszukiwania, w Katalogu i w Moich aplikacjach.
-• Link do udostępnienia przefiltrowanego wyszukiwania.
-• Strona aplikacji: zebrane fakty (siedziba, hosting, RODO, certyfikaty) ze źródłami, przed szczegółami oceny.
+Wiadomości o suwerenności cyfrowej znajdziesz w katalogu i pod ikoną dzwonka. Zaktualizowaliśmy pomoc i usunęliśmy problem z przesuwaniem strony na boki na małych ekranach.

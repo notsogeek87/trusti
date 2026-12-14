@@ -1,4 +1,1 @@
-What's new:
-• Advanced filters: find apps outside the CLOUD Act, with data in the EU, privacy-respecting, open source or certified. Icon next to the search, in the Catalogue and in My apps.
-• Shareable link to a filtered search.
-• App page: the facts we found (headquarters, hosting, GDPR, certifications) with their sources, before the score details.
+Find digital sovereignty news in the catalog and under the notification bell. We’ve also updated Help and fixed sideways scrolling on small screens.

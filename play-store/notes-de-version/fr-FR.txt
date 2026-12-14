@@ -1,4 +1,1 @@
-Nouveautés :
-• Filtres avancés : trouve les apps hors CLOUD Act, avec des données dans l'UE, respectueuses de la vie privée, open source ou certifiées. Icône à côté de la recherche, dans le Catalogue et dans Mes Apps.
-• Lien partageable vers une recherche filtrée.
-• Fiche de l'app : les faits relevés (siège, hébergement, RGPD, certifications) avec leurs sources, avant le détail de la note.
+Retrouve les actualités de la souveraineté numérique dans le catalogue et via la cloche. Nous avons aussi mis à jour l’aide et corrigé le décalage horizontal sur les petits écrans.

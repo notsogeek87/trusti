@@ -1,4 +1,1 @@
-Neu:
-• Erweiterte Filter: Apps ohne CLOUD Act, mit Daten in der EU, datenschutzfreundlich, Open Source oder zertifiziert. Symbol neben der Suche, im Katalog und in Meine Apps.
-• Teilbarer Link zu einer gefilterten Suche.
-• App-Seite: die erhobenen Fakten (Sitz, Hosting, DSGVO, Zertifizierungen) mit Quellen, vor den Details der Note.
+Neuigkeiten zur digitalen Souveränität findest du im Katalog und über die Glocke. Wir haben die Hilfe aktualisiert und das seitliche Verrutschen auf kleinen Bildschirmen behoben.

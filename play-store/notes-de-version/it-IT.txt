@@ -1,4 +1,1 @@
-Novità:
-• Filtri avanzati: app fuori dal CLOUD Act, con dati nell'UE, rispettose della privacy, open source o certificate. Icona accanto alla ricerca, nel Catalogo e in Le mie app.
-• Link condivisibile a una ricerca filtrata.
-• Scheda dell'app: i fatti rilevati (sede, hosting, GDPR, certificazioni) con le fonti, prima del dettaglio del voto.
+Trovi le notizie sulla sovranità digitale nel catalogo e tramite la campanella. Abbiamo aggiornato la guida e corretto lo scorrimento orizzontale sugli schermi piccoli.

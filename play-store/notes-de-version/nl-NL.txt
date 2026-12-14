@@ -1,4 +1,1 @@
-Nieuw:
-• Geavanceerde filters: apps buiten de CLOUD Act, met gegevens in de EU, privacyvriendelijk, open source of gecertificeerd. Icoon naast de zoekbalk, in de Catalogus en in Mijn apps.
-• Deelbare link naar een gefilterde zoekopdracht.
-• App-pagina: de gevonden feiten (hoofdkantoor, hosting, AVG, certificeringen) met bronnen, vóór de details van de score.
+Lees nieuws over digitale soevereiniteit in de catalogus en via het belletje. We hebben de hulp bijgewerkt en voorkomen dat de pagina op kleine schermen opzij schuift.
