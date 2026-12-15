@@ -1,1 +1,1 @@
-Find digital sovereignty news in the catalog and under the notification bell. We’ve also updated Help and fixed sideways scrolling on small screens.
+The Hyperfluid link is back in the header. A shorter label leaves room for the buttons on small screens.

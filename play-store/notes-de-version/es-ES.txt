@@ -1,1 +1,1 @@
-Consulta las noticias sobre soberanía digital en el catálogo y desde la campana de avisos. Actualizamos la ayuda y corregimos el desplazamiento horizontal en pantallas pequeñas.
+El enlace a Hyperfluid vuelve a la cabecera. En pantallas pequeñas, el texto más corto deja espacio para los botones.

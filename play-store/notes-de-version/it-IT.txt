@@ -1,1 +1,1 @@
-Trovi le notizie sulla sovranità digitale nel catalogo e tramite la campanella. Abbiamo aggiornato la guida e corretto lo scorrimento orizzontale sugli schermi piccoli.
+Il link a Hyperfluid torna nell’intestazione. Sugli schermi piccoli il testo più breve lascia spazio ai pulsanti.

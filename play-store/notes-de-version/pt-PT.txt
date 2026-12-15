@@ -1,1 +1,1 @@
-Consulta as notícias sobre soberania digital no catálogo e no sino de notificações. Atualizámos a ajuda e corrigimos o deslocamento horizontal em ecrãs pequenos.
+A ligação para a Hyperfluid voltou ao cabeçalho. Em ecrãs pequenos, o texto mais curto deixa espaço para os botões.

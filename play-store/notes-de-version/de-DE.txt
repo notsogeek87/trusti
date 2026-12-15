@@ -1,1 +1,1 @@
-Neuigkeiten zur digitalen Souveränität findest du im Katalog und über die Glocke. Wir haben die Hilfe aktualisiert und das seitliche Verrutschen auf kleinen Bildschirmen behoben.
+Der Link zu Hyperfluid ist wieder in der Kopfzeile. Auf kleinen Bildschirmen bleibt dank des kürzeren Textes Platz für die Schaltflächen.

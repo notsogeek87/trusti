@@ -1,1 +1,1 @@
-Retrouve les actualités de la souveraineté numérique dans le catalogue et via la cloche. Nous avons aussi mis à jour l’aide et corrigé le décalage horizontal sur les petits écrans.
+Le lien vers Hyperfluid est de retour dans l’en-tête. Sur les petits écrans, la mention « chez Hyperfluid » laisse de la place aux boutons.

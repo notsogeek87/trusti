@@ -1,1 +1,1 @@
-Lees nieuws over digitale soevereiniteit in de catalogus en via het belletje. We hebben de hulp bijgewerkt en voorkomen dat de pagina op kleine schermen opzij schuift.
+De link naar Hyperfluid staat weer bovenaan. Op kleine schermen laat de kortere tekst ruimte voor de knoppen.
