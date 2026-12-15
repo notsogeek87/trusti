@@ -1,1 +1,1 @@
-Il link a Hyperfluid torna nell’intestazione. Sugli schermi piccoli il testo più breve lascia spazio ai pulsanti.
+La nuova scheda Spazio mostra quale app tra quelle che segui occupa più spazio e il suo TrustiScore. In Le mie app troverai un promemoria per fare ordine al massimo una volta ogni 30 giorni.

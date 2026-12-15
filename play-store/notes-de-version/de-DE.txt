@@ -1,1 +1,1 @@
-Der Link zu Hyperfluid ist wieder in der Kopfzeile. Auf kleinen Bildschirmen bleibt dank des kürzeren Textes Platz für die Schaltflächen.
+Im neuen Tab Speicher siehst du, welche deiner beobachteten Apps am meisten Platz belegt und welchen TrustiScore sie hat. Unter Meine Apps erinnern wir dich höchstens alle 30 Tage ans Aufräumen.

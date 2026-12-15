@@ -1,1 +1,1 @@
-Link do Hyperfluid wraca do nagłówka. Na małych ekranach krótszy tekst zostawia miejsce na przyciski.
+W nowej karcie Pamięć sprawdzisz, która z obserwowanych aplikacji zajmuje najwięcej miejsca i jaki ma TrustiScore. W sekcji Moje aplikacje przypomnimy o porządkach nie częściej niż raz na 30 dni.

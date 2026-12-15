@@ -1,1 +1,1 @@
-El enlace a Hyperfluid vuelve a la cabecera. En pantallas pequeñas, el texto más corto deja espacio para los botones.
+La nueva pestaña Espacio te muestra cuál de las apps que sigues ocupa más espacio y su TrustiScore. En Mis apps verás un recordatorio para revisarlas como máximo una vez cada 30 días.

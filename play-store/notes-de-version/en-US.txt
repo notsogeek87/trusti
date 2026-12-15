@@ -1,1 +1,1 @@
-The Hyperfluid link is back in the header. A shorter label leaves room for the buttons on small screens.
+The new Storage tab helps you review your apps. See which tracked app takes up the most space and check its TrustiScore. A gentle reminder appears in My apps at most once every 30 days.
