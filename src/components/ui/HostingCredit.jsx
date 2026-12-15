@@ -9,13 +9,14 @@ import { t } from '../../i18n/index.js';
 const HOSTS = {
   hyperfluid: {
     labelKey: 'ui.hosting.hyperfluid',
+    shortLabelKey: 'ui.hosting.hyperfluidShort',
     url: 'https://www.hyperfluid.cloud/',
     // Copié dans l'image au build (workflow hyperfluid-image) : aucune requête vers un tiers.
     logo: '/hosting/hyperfluid.svg',
   },
 };
 
-const HostingCredit = ({ className = '', size = 'text-[11px]' }) => {
+const HostingCredit = ({ compactOnMobile = false, className = '', size = 'text-[11px]' }) => {
   const host = HOSTS[import.meta.env.VITE_HOSTED_BY];
   const [logoOk, setLogoOk] = React.useState(true);
   if (!host) return null;
@@ -25,9 +26,14 @@ const HostingCredit = ({ className = '', size = 'text-[11px]' }) => {
         href={host.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 underline decoration-slate-600 underline-offset-2 hover:text-slate-300"
+        className="inline-flex max-w-full items-center gap-1 underline decoration-slate-600 underline-offset-2 hover:text-slate-300"
       >
-        {t(host.labelKey)}
+        {compactOnMobile ? (
+          <>
+            <span className="sm:hidden">{t(host.shortLabelKey)}</span>
+            <span className="hidden sm:inline">{t(host.labelKey)}</span>
+          </>
+        ) : t(host.labelKey)}
         {host.logo && logoOk && (
           <img
             src={host.logo}

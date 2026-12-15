@@ -14,6 +14,7 @@ export default {
     clear: "Zoekopdracht wissen",
   },
   hosting: {
+    hyperfluidShort: "bij Hyperfluid",
     hyperfluid: "Gehost in Frankrijk door Hyperfluid",
   },
   catalogue: {

@@ -15,24 +15,24 @@ const Header = ({
   const isMobile = useIsMobile();
 
   return (
-    <header className="h-14 bg-white/75 backdrop-blur-md border-b border-white/60 sticky top-0 z-30 shadow-sm">
-      <div className="h-full max-w-full md:max-w-none px-4 md:px-6 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+    <header className="min-h-14 bg-white/75 backdrop-blur-md border-b border-white/60 sticky top-0 z-30 shadow-sm">
+      <div className="min-h-14 max-w-full md:max-w-none px-2 min-[380px]:px-4 md:px-6 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1 min-[380px]:gap-2 min-w-0">
           <img
             src="/assets/logo.png"
             alt="Trusti"
-            className="w-11 h-11 shrink-0 object-contain"
+            className="w-8 h-8 min-[380px]:w-11 min-[380px]:h-11 shrink-0 object-contain"
           />
           <div className="flex flex-col min-w-0">
             <h1 className="text-sm font-black tracking-tight text-slate-900 leading-none">
               Trusti
             </h1>
             {/* Mention d'hébergement (build Hyperfluid uniquement) */}
-            <HostingCredit size="text-[10px]" className="leading-tight mt-1 whitespace-nowrap hidden min-[480px]:block" />
+            <HostingCredit size="text-[10px]" compactOnMobile className="leading-tight mt-1" />
           </div>
         </div>
 
-        <div className="flex items-center gap-1 md:gap-2 shrink-0">
+        <div className="flex items-center min-[350px]:gap-1 md:gap-2 shrink-0">
           {/* Rubrique « Organisations » : page autonome ?organisations (évaluer / créer) */}
           <a
             href={STANDALONE_URLS.ORGANISATIONS}

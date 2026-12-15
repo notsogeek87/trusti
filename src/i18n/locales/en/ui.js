@@ -14,6 +14,7 @@ export default {
     clear: "Clear search",
   },
   hosting: {
+    hyperfluidShort: "by Hyperfluid",
     hyperfluid: "Hosted in France by Hyperfluid",
   },
   catalogue: {
