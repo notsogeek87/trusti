@@ -1,16 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
 import { GRADES, GRADE_COLORS, PHONE_GRADE_LABEL } from '../constants/grades';
 import { computeTrustiSummary } from '../utils/trustiScore';
 import { t } from '../i18n/index.js';
 
-// Carte de bilan affichée en haut de l'onglet "Mes Apps" : le TrustiScore
-// global du téléphone (déduit des apps suivies) et la progression des
-// migrations, condensée dans une barre. Un tap révèle la répartition par
-// note (A-E) et le partage des migrations. `children` permet d'ajouter des
-// pastilles secondaires dans le pied de carte (ex. hygiène numérique), pour
-// garder un seul bloc de synthèse au lieu d'empiler des cartes.
-const MyAppsSummary = ({ apps, onShareMigrations, children }) => {
+const MyAppsSummary = ({ apps, onShareMigrations, hygiene, children }) => {
   const [isOpen, setIsOpen] = useState(false);
   const phoneGradeLabel = PHONE_GRADE_LABEL;
 
@@ -25,76 +18,69 @@ const MyAppsSummary = ({ apps, onShareMigrations, children }) => {
   }, [apps]);
 
   const hasScore = total > 0 && !!overallGrade;
-  if (!hasScore && !children) return null;
+  const expanded = hasScore && isOpen;
 
   const progressPct = riskyCount > 0 ? Math.round((migratedCount / riskyCount) * 100) : 100;
 
   return (
-    <div className="bg-indigo-600 border border-indigo-500 rounded-2xl mb-4 overflow-hidden shadow-md">
-      {hasScore && (
-        <>
+    <>
+      <div className="flex items-start gap-2 mb-3">
+        {hasScore && (
           <button
             type="button"
             onClick={() => setIsOpen(prev => !prev)}
-            aria-expanded={isOpen}
-            className="w-full text-left px-4 pt-3.5 pb-2.5 hover:bg-indigo-500/60 transition-colors"
+            aria-expanded={expanded}
+            aria-label={`${t('myApps.summary.phoneScore')} ${overallGrade}`}
+            className={`${GRADE_COLORS[overallGrade]} ${['A', 'E'].includes(overallGrade) ? 'text-white' : 'text-slate-950'} h-[46px] w-[46px] shrink-0 rounded-2xl text-xl font-black shadow-sm focus-visible:ring-2 ring-indigo-600 ring-offset-2 aria-expanded:ring-2`}
           >
-            <div className="flex items-center gap-3">
-              <div className={`${GRADE_COLORS[overallGrade]} w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-white`}>
-                <span className="text-base font-black leading-none">{overallGrade}</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[15px] font-bold text-white truncate">{t('myApps.summary.phoneScore')}</p>
-                <p className="text-xs text-indigo-100 truncate">{phoneGradeLabel[overallGrade]}</p>
-              </div>
-              <ChevronDown size={18} className={`shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-            </div>
-
-            <div className="mt-3 w-full h-1.5 rounded-full overflow-hidden bg-indigo-900/60">
-              <div
-                className="h-full bg-emerald-400 rounded-full transition-all"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
+            {overallGrade}
           </button>
-
-          {isOpen && (
-            <div className="px-4 pb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-              {GRADES.map(grade => (
-                <span key={grade} className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-300">
-                  <span className={`${GRADE_COLORS[grade]} w-1.5 h-1.5 rounded-sm`} />
-                  {grade}·{counts[grade]}
-                </span>
-              ))}
-              {onShareMigrations && (
-                <button
-                  type="button"
-                  onClick={onShareMigrations}
-                  className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
-                >
-                  {t('myApps.summary.shareMigrations')}
-                </button>
+        )}
+        {children}
+      </div>
+      {(expanded || (!hasScore && hygiene)) && (
+        <div className="bg-indigo-600 rounded-2xl mb-4 p-4 shadow-md space-y-3">
+          {expanded && (
+            <>
+              <div>
+                <p className="text-[15px] font-bold text-white">{t('myApps.summary.phoneScore')}</p>
+                <p className="text-xs text-indigo-100">{phoneGradeLabel[overallGrade]}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {GRADES.map(grade => (
+                  <span key={grade} className="inline-flex items-center gap-1 text-xs font-bold text-white">
+                    <span className={`${GRADE_COLORS[grade]} w-1.5 h-1.5 rounded-sm`} />
+                    {grade}·{counts[grade]}
+                  </span>
+                ))}
+                {onShareMigrations && (
+                  <button
+                    type="button"
+                    onClick={onShareMigrations}
+                    className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
+                  >
+                    {t('myApps.summary.shareMigrations')}
+                  </button>
+                )}
+              </div>
+              {riskyCount > 0 && (
+                <div className="h-1.5 rounded-full overflow-hidden bg-indigo-900/60">
+                  <div className="h-full bg-emerald-400" style={{ width: `${progressPct}%` }} />
+                </div>
               )}
-            </div>
+            </>
           )}
-        </>
-      )}
-
-      {/* Pied de carte : progression des migrations + pastilles secondaires
-          (ex. hygiène numérique), sur une seule ligne */}
-      {(riskyCount > 0 && hasScore) || children ? (
-        <div className={`px-4 pb-3 flex items-center justify-between gap-2 ${hasScore ? '' : 'pt-3'}`}>
-          <span className="text-xs text-slate-300 truncate">
-            {hasScore && riskyCount > 0 && (
-              <>
-                <span className="font-bold text-white">{migratedCount} / {riskyCount}</span> {t('myApps.summary.migrated')}
-              </>
+          <div className="flex items-center justify-between gap-2">
+            {expanded && riskyCount > 0 && (
+              <span className="text-xs text-indigo-100">
+                <strong className="text-white">{migratedCount} / {riskyCount}</strong> {t('myApps.summary.migrated')}
+              </span>
             )}
-          </span>
-          {children}
+            {hygiene}
+          </div>
         </div>
-      ) : null}
-    </div>
+      )}
+    </>
   );
 };
 

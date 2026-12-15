@@ -1,3 +1,4 @@
+import { buildMyAppsList } from './utils/appListing';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useAppManagement } from './hooks/useAppManagement';
 import { useAppProfiles } from './hooks/useAppProfiles';
@@ -176,6 +177,13 @@ const App = () => {
     closeStorageManager,
     showLandingPage,
   });
+
+  // En recherche, filteredApps contient les résultats du catalogue.
+  const phoneApps = useMemo(() => (
+    activeTab === TABS.MY_APPS && searchTerm.trim()
+      ? buildMyAppsList({ myApps, myAppsData, catalogApps: apps, isLoadingMyApps })
+      : filteredApps
+  ), [activeTab, searchTerm, myApps, myAppsData, apps, isLoadingMyApps, filteredApps]);
 
   const myAppsView = useMyAppsView({ activeTab, filteredApps, myApps, customMigrations, profileIds: myAppsProfiles.matchingIds, onResetProfiles: myAppsProfiles.clear });
   const { myAppsSorted, myAppsDisplayed } = myAppsView;
@@ -608,36 +616,12 @@ const App = () => {
                 />
               )}
 
-              {/* Bilan en une seule carte : TrustiScore du téléphone + migrations,
-                  puis une ligne compacte d'hygiène numérique (mots de passe) */}
-              {showMyAppsCards && (
-                <>
-                  <MyAppsSummary
-                    apps={filteredApps}
-                    onShareMigrations={migratedApps.size > 0 ? () => setShowShareModal(true) : undefined}
-                  >
-                    {myApps.size > 0 && <DataHygieneCard myApps={filteredApps} catalogApps={apps} />}
-                  </MyAppsSummary>
-                  {notificationPermission.showOffer && (
-                    <NotificationPermissionCard
-                      onAccept={notificationPermission.accept}
-                      onLater={notificationPermission.later}
-                    />
-                  )}
-                  <GradeChangesCard
-                    changes={gradeChanges}
-                    apps={filteredApps}
-                    onSelectApp={openAppDetail}
-                    onDismiss={dismissGradeChanges}
-                  />
-                  <MigrationsInProgressCard items={migrationsInProgress} onResume={resumeMigration} onAbandon={abandonMigration} />
-                </>
-              )}
-
-              {/* Recherche + réglages (tri, filtres) sur une seule ligne, sous le
-                  bilan, car ils portent sur les apps listées ci-dessous */}
               {isMyAppsTab && (
-                <div className="flex items-start gap-2 mb-3">
+                <MyAppsSummary
+                  apps={phoneApps}
+                  onShareMigrations={migratedApps.size > 0 ? () => setShowShareModal(true) : undefined}
+                  hygiene={myApps.size > 0 && <DataHygieneCard myApps={phoneApps} catalogApps={apps} />}
+                >
                   <div className="flex-1 min-w-0">
                     <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} isSearching={isSearching} className="" />
                   </div>
@@ -654,7 +638,25 @@ const App = () => {
                       profileFilter={myAppsProfiles}
                     />
                   )}
-                </div>
+                </MyAppsSummary>
+              )}
+
+              {showMyAppsCards && (
+                <>
+                  {notificationPermission.showOffer && (
+                    <NotificationPermissionCard
+                      onAccept={notificationPermission.accept}
+                      onLater={notificationPermission.later}
+                    />
+                  )}
+                  <GradeChangesCard
+                    changes={gradeChanges}
+                    apps={filteredApps}
+                    onSelectApp={openAppDetail}
+                    onDismiss={dismissGradeChanges}
+                  />
+                  <MigrationsInProgressCard items={migrationsInProgress} onResume={resumeMigration} onAbandon={abandonMigration} />
+                </>
               )}
 
               {isMyAppsTab && myApps.size > 0 && myAppsDisplayed.length < myAppsSorted.length && (
