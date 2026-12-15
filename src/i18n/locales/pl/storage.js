@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "Czas na porządki w aplikacjach?",
+    reviewBody: "Sprawdź, które aplikacje zajmują najwięcej miejsca i jaki mają TrustiScore, zanim zdecydujesz, które zachować.",
+    tab: "Pamięć",
+    settings: "Ustawienia",
+    largest: "Największa aplikacja",
     confirmIrreversible: "Potwierdź: działanie nieodwracalne",
     empty: "Wyczyść",
     exportFailed: "Eksport nie powiódł się.",

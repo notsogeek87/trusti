@@ -1,5 +1,5 @@
 import React from 'react';
-import { HelpCircle, PieChart, Building2, Bell } from 'lucide-react';
+import { HelpCircle, Building2, Bell } from 'lucide-react';
 import { useIsMobile } from '../../contexts/ViewModeContext';
 import { STANDALONE_URLS } from '../../utils/standalonePage';
 import HostingCredit from '../ui/HostingCredit';
@@ -7,7 +7,6 @@ import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { t } from '../../i18n/index.js';
 
 const Header = ({
-  onOpenStorageManager,
   onShowLandingPage,
   onOpenInbox,
   unreadCount = 0,
@@ -62,15 +61,6 @@ const Header = ({
               )}
             </button>
           )}
-
-          <button
-            onClick={onOpenStorageManager}
-            className="p-1.5 md:p-2.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all"
-            aria-label={t('header.storage')}
-            title={t('header.storage')}
-          >
-            <PieChart size={18} />
-          </button>
 
           <button
             onClick={onShowLandingPage}

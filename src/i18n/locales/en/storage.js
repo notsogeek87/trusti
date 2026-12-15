@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "Time to review your apps?",
+    reviewBody: "See which apps take up the most space and check their TrustiScore before deciding which to keep.",
+    tab: "Storage",
+    settings: "Settings",
+    largest: "Largest app",
     confirmIrreversible: "Confirm — cannot be undone",
     empty: "Clear",
     exportFailed: "Export failed.",

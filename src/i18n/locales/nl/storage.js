@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "Tijd om je apps op te ruimen?",
+    reviewBody: "Bekijk welke apps de meeste ruimte innemen en controleer hun TrustiScore voordat je kiest welke je houdt.",
+    tab: "Opslag",
+    settings: "Instellingen",
+    largest: "Grootste app",
     confirmIrreversible: "Bevestigen: onomkeerbare actie",
     empty: "Leegmaken",
     exportFailed: "Exporteren mislukt.",

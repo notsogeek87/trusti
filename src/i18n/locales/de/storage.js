@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "Zeit, deine Apps aufzuräumen?",
+    reviewBody: "Prüfe den Speicherverbrauch und den TrustiScore deiner Apps, bevor du entscheidest, welche du behältst.",
+    tab: "Speicher",
+    settings: "Einstellungen",
+    largest: "Größte App",
     confirmIrreversible: "Bestätigen — nicht rückgängig zu machen",
     empty: "Leeren",
     exportFailed: "Export fehlgeschlagen.",

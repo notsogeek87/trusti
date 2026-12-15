@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "¿Hora de revisar tus apps?",
+    reviewBody: "Mira qué apps ocupan más espacio y consulta su TrustiScore antes de decidir cuáles conservar.",
+    tab: "Espacio",
+    settings: "Ajustes",
+    largest: "App de mayor tamaño",
     confirmIrreversible: "Confirmar: acción irreversible",
     empty: "Vaciar",
     exportFailed: "La exportación ha fallado.",

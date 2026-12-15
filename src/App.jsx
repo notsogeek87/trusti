@@ -54,6 +54,8 @@ import DataHygieneCard from './components/DataHygieneCard';
 import GradeChangesCard from './components/GradeChangesCard';
 import SovereigntyNews from './components/SovereigntyNews';
 import MigrationsInProgressCard from './components/MigrationsInProgressCard';
+import StorageReminder from './components/StorageReminder';
+import { postponeStorageReminder } from './utils/storageReminder';
 import NotificationPermissionCard from './components/NotificationPermissionCard';
 import MyAppsFilterMenu from './components/MyAppsFilterMenu';
 import MyAppsFilterNotice from './components/MyAppsFilterNotice';
@@ -98,7 +100,11 @@ const App = () => {
   // besoin de savoir qu'il faut les données complètes de « Mes Apps » même si
   // l'onglet actif est différent.
   const [showStorageManager, setShowStorageManager] = useState(false);
-  const closeStorageManager = useCallback(() => setShowStorageManager(false), []);
+  const [openStorageSettings, setOpenStorageSettings] = useState(false);
+  const closeStorageManager = useCallback(() => {
+    setOpenStorageSettings(false);
+    setShowStorageManager(false);
+  }, []);
 
   // Boîte de réception des notifications (cloche du header)
   const [showInbox, setShowInbox] = useState(false);
@@ -484,33 +490,53 @@ const App = () => {
     );
   }
 
-  // Écran dédié « Espace de stockage » (page à part entière, pas une popup)
+  const changeTab = (tab) => {
+    if (tab === TABS.STORAGE && isNativeAndroid) postponeStorageReminder();
+    setOpenStorageSettings(false);
+    setShowStorageManager(tab === TABS.STORAGE);
+    if (tab !== TABS.STORAGE) setActiveTab(tab);
+    window.scrollTo(0, 0);
+  };
+
+  const navigation = (
+    <Navigation
+      activeTab={showStorageManager ? TABS.STORAGE : activeTab}
+      onTabChange={changeTab}
+      myAppsCount={myApps.size}
+    />
+  );
+
   if (showStorageManager) {
     return (
-      <StoragePage
-        onClose={closeStorageManager}
-        myAppsCount={myApps.size}
-        migrationsCount={migratedApps.size}
-        myAppsData={myAppsData}
-        isLoadingMyAppsData={isLoadingMyApps}
-        onClearMyApps={clearMyApps}
-        onClearMigrations={clearMigrations}
-        onSelectApp={openAppDetail}
-        nudgesEnabled={nudgesEnabled}
-        onToggleNudges={toggleNudges}
-        gradeAlertsEnabled={gradeAlertsEnabled}
-        onToggleGradeAlerts={toggleGradeAlerts}
-        notificationSettings={{
-          eventsEnabled: eventAlertsEnabled,
-          onToggleEvents: toggleEventAlerts,
-          installsEnabled: installAlertsEnabled,
-          onToggleInstalls: toggleInstallAlerts,
-          migrationRemindersEnabled,
-          onToggleMigrationReminders: toggleMigrationReminders,
-          digestEnabled,
-          onToggleDigest: toggleDigest,
-        }}
-      />
+      <ViewModeContext.Provider value={isMobile}>
+        {navigation}
+        <div className={isMobile ? 'pb-28' : 'ml-52'}>
+          <StoragePage
+            openSettings={openStorageSettings}
+            myAppsCount={myApps.size}
+            migrationsCount={migratedApps.size}
+            myAppsData={myAppsData}
+            isLoadingMyAppsData={isLoadingMyApps}
+            onClearMyApps={clearMyApps}
+            onClearMigrations={clearMigrations}
+            onSelectApp={openAppDetail}
+            nudgesEnabled={nudgesEnabled}
+            onToggleNudges={toggleNudges}
+            gradeAlertsEnabled={gradeAlertsEnabled}
+            onToggleGradeAlerts={toggleGradeAlerts}
+            notificationSettings={{
+              eventsEnabled: eventAlertsEnabled,
+              onToggleEvents: toggleEventAlerts,
+              installsEnabled: installAlertsEnabled,
+              onToggleInstalls: toggleInstallAlerts,
+              migrationRemindersEnabled,
+              onToggleMigrationReminders: toggleMigrationReminders,
+              digestEnabled,
+              onToggleDigest: toggleDigest,
+            }}
+          />
+        </div>
+      </ViewModeContext.Provider>
     );
   }
 
@@ -527,7 +553,7 @@ const App = () => {
           returnToInboxRef.current = true;
           setPendingOpen({ appId, action });
         }}
-        onOpenSettings={isNativeAndroid ? () => { setShowInbox(false); setShowStorageManager(true); } : undefined}
+        onOpenSettings={isNativeAndroid ? () => { setShowInbox(false); setOpenStorageSettings(true); setShowStorageManager(true); } : undefined}
         onMarkAllRead={notifications.markAllRead}
         notificationsBlocked={notificationPermission.permission === 'denied'}
         onOpenNotificationSettings={notificationPermission.openSettings}
@@ -545,7 +571,6 @@ const App = () => {
         {isInitialLoading && <SplashScreen />}
 
         <Header
-          onOpenStorageManager={() => setShowStorageManager(true)}
           onShowLandingPage={() => setShowLandingPage(true)}
           onOpenInbox={() => { notifications.refreshNative(); notifications.refreshInbox(); setShowInbox(true); }}
           unreadCount={notifications.unreadCount}
@@ -557,11 +582,7 @@ const App = () => {
             dès qu'on dépasse un écran de contenu (visible en tablette/paysage,
             où le menu latéral remplace la barre du bas). */}
         <div className={isMobile ? '' : 'flex'}>
-          <Navigation
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-            myAppsCount={myApps.size}
-          />
+          {navigation}
           <main className={isMobile
             ? 'max-w-md mx-auto px-4 py-3 pb-24'
             : 'flex-1 min-w-0 px-6 py-3 pb-6'
@@ -648,6 +669,9 @@ const App = () => {
                       onAccept={notificationPermission.accept}
                       onLater={notificationPermission.later}
                     />
+                  )}
+                  {isNativeAndroid && isInitialized && myApps.size > 0 && !notificationPermission.showOffer && (
+                    <StorageReminder onOpen={() => changeTab(TABS.STORAGE)} />
                   )}
                   <GradeChangesCard
                     changes={gradeChanges}

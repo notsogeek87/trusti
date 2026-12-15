@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import {
-  ChevronLeft, PieChart, Smartphone, RefreshCcw, Trash2, AlertTriangle, ShieldAlert, X,
+  Settings, HardDrive, Smartphone, RefreshCcw, Trash2, AlertTriangle, ShieldAlert, X,
   Download, Upload, CheckCircle2,
 } from 'lucide-react';
 import { formatBytes, clearAllTrustiStorage } from '../utils/storageStats';
@@ -93,7 +93,7 @@ const ConfirmableAction = ({ icon: Icon, label, description, tone, onConfirm, di
  *    manuellement (voir InstalledAppsPlugin côté natif).
  */
 const StoragePage = ({
-  onClose,
+  openSettings,
   myAppsCount,
   migrationsCount,
   myAppsData = [],
@@ -239,6 +239,18 @@ const StoragePage = ({
     [installedAppsList, gradeFilter]
   );
 
+  const settingsRef = useRef(null);
+  const showSettings = () => {
+    settingsRef.current?.focus({ preventScroll: true });
+    settingsRef.current?.scrollIntoView({ block: "start" });
+  };
+  useEffect(() => {
+    if (openSettings) showSettings();
+  }, [openSettings]);
+
+  const largest = installedAppsList.reduce((best, app) =>
+    app.sizeBytes > (best?.sizeBytes ?? 0) ? app : best, null);
+
   const handleUninstall = (app) => {
     if (!app.packageName) return;
     requestUninstall(app.packageName).catch((error) => {
@@ -285,118 +297,34 @@ const StoragePage = ({
     <div className="min-h-screen bg-transparent font-sans text-slate-900 pb-16 md:pb-0">
       <header className="bg-white border-b border-slate-100 sticky top-0 z-30 shadow-sm">
         <div className="max-w-2xl mx-auto px-4 md:px-6 py-4 flex items-center gap-3">
-          <button
-            onClick={onClose}
-            className="p-2 -ml-2 text-slate-400 hover:text-slate-700 transition-colors active:scale-90"
-          >
-            <ChevronLeft size={24} />
-          </button>
-          <div className="w-9 h-9 bg-indigo-100 rounded-xl flex items-center justify-center flex-shrink-0">
-            <PieChart size={18} className="text-indigo-600" />
-          </div>
+          <HardDrive size={22} className="text-cyan-700 shrink-0" />
           <h1 className="text-base font-black text-slate-900">{t('storage.page.title')}</h1>
+          <button
+            onClick={showSettings}
+            className="ml-auto flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold"
+          >
+            <Settings size={16} /> {t('storage.page.settings')}
+          </button>
         </div>
       </header>
 
       <main className="max-w-2xl mx-auto p-4 md:p-6 space-y-6">
-        {/* Mises à jour de l'app (APK GitHub) — uniquement dans l'app Android native. */}
-        {isNativeAndroid && (
-          <section className="bg-white rounded-2xl border border-slate-100 p-4">
-            <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
-              {t('storage.page.updates')}
-            </h2>
-            <p className="text-xs text-slate-500 mb-3">
-              {t('storage.page.updatesBody')}
-            </p>
-            <button
-              type="button"
-              onClick={handleCheckUpdate}
-              disabled={updateChecking}
-              className="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-900 hover:bg-slate-700 disabled:opacity-60 text-white text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
-            >
-              <RefreshCcw size={14} className={updateChecking ? 'animate-spin' : ''} />
-              {updateChecking ? t('storage.page.checking') : t('storage.page.checkUpdate')}
-            </button>
-            {updateFeedback && (
-              <p className={`mt-2 text-xs flex items-center gap-1.5 ${updateFeedback.type === 'error' ? 'text-rose-600' : updateFeedback.type === 'success' ? 'text-emerald-600' : 'text-slate-600'}`}>
-                {updateFeedback.type === 'success' && <CheckCircle2 size={13} />}
-                {updateFeedback.message}
-              </p>
-            )}
-          </section>
-        )}
-
-        {/* Suggestions d'alternatives par notification — app Android native uniquement. */}
-        {isNativeAndroid && onToggleNudges && (
-          <AlternativeNudgesSection
-            enabled={nudgesEnabled}
-            onToggle={onToggleNudges}
-            gradeAlertsEnabled={gradeAlertsEnabled}
-            onToggleGradeAlerts={onToggleGradeAlerts}
-            {...notificationSettings}
-          />
-        )}
-
-        {/* Export / import des données locales — en tête de page pour rester visible immédiatement. */}
-        <section className="bg-white rounded-2xl border border-slate-100 p-4">
-          <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
-            {t('storage.page.exportImport')}
-          </h2>
-          <p className="text-xs text-slate-500 mb-3">
-            {t('storage.page.exportImportBody', { count: getNotesCount() })}
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={handleExportData}
-              className="flex items-center justify-center gap-2 py-2.5 bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
-            >
-              <Download size={14} /> {t('storage.page.export')}
-            </button>
-            <button
-              type="button"
-              onClick={() => importInputRef.current?.click()}
-              className="flex items-center justify-center gap-2 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
-            >
-              <Upload size={14} /> {t('storage.page.import')}
-            </button>
-            <input
-              ref={importInputRef}
-              type="file"
-              accept="application/json,.json"
-              onChange={handleImportFileChange}
-              className="hidden"
-            />
-          </div>
-          {importFeedback && (
-            <p className={`mt-2 text-xs flex items-center gap-1.5 ${importFeedback.type === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>
-              {importFeedback.type === 'success' && <CheckCircle2 size={13} />}
-              {importFeedback.message}
-            </p>
-          )}
-        </section>
-
-        {/* Vue d'ensemble : suivi Trusti + espace total réellement occupé
-            par les apps elles-mêmes (détail par note dans la section suivante). */}
-        <section className="bg-white rounded-2xl border border-slate-100 p-4">
-          <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
-            {t('storage.page.onDevice')}
-          </h2>
-          <p className="text-xs text-slate-500 mb-3">
-            {t('storage.page.onDeviceBody')}
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            <StatTile value={myAppsCount} label={t('storage.page.tracked')} />
-            <StatTile value={migrationsCount} label={t('storage.page.migrations')} />
-            <StatTile
-              value={usageAccessGranted && appSizes ? formatBytes(totalDeviceBytes) : '—'}
-              label={t('storage.page.totalSpace')}
-            />
-          </div>
-        </section>
-
         {/* Nettoyeur de fichiers inutiles — app Android native (APK GitHub) uniquement. */}
         {isNativeAndroid && <SystemCleanerSection />}
+
+        {usageAccessGranted && !isLoadingSizes && !isLoadingMyAppsData && largest && (
+          <button
+            onClick={() => onSelectApp(largest)}
+            className="w-full flex items-center gap-4 rounded-2xl bg-slate-900 p-5 text-left text-white"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold text-cyan-200">{t('storage.page.largest')}</span>
+              <span className="block truncate text-lg font-black">{largest.name}</span>
+            </span>
+            <ScoreIndicator grade={largest.grade} />
+            <span className="text-lg font-black">{formatBytes(largest.sizeBytes)}</span>
+          </button>
+        )}
 
         {/* Espace réel occupé par les apps installées, par note TrustiScore */}
         <section className="bg-white rounded-2xl border border-slate-100 p-4">
@@ -532,6 +460,105 @@ const StoragePage = ({
               )}
             </div>
           )}
+        </section>
+
+        <h2 ref={settingsRef} tabIndex={-1} className="scroll-mt-24 text-lg font-black">
+          {t('storage.page.settings')}
+        </h2>
+        {/* Mises à jour de l'app (APK GitHub) — uniquement dans l'app Android native. */}
+        {isNativeAndroid && (
+          <section className="bg-white rounded-2xl border border-slate-100 p-4">
+            <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
+              {t('storage.page.updates')}
+            </h2>
+            <p className="text-xs text-slate-500 mb-3">
+              {t('storage.page.updatesBody')}
+            </p>
+            <button
+              type="button"
+              onClick={handleCheckUpdate}
+              disabled={updateChecking}
+              className="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-900 hover:bg-slate-700 disabled:opacity-60 text-white text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
+            >
+              <RefreshCcw size={14} className={updateChecking ? 'animate-spin' : ''} />
+              {updateChecking ? t('storage.page.checking') : t('storage.page.checkUpdate')}
+            </button>
+            {updateFeedback && (
+              <p className={`mt-2 text-xs flex items-center gap-1.5 ${updateFeedback.type === 'error' ? 'text-rose-600' : updateFeedback.type === 'success' ? 'text-emerald-600' : 'text-slate-600'}`}>
+                {updateFeedback.type === 'success' && <CheckCircle2 size={13} />}
+                {updateFeedback.message}
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* Suggestions d'alternatives par notification — app Android native uniquement. */}
+        {isNativeAndroid && onToggleNudges && (
+          <AlternativeNudgesSection
+            enabled={nudgesEnabled}
+            onToggle={onToggleNudges}
+            gradeAlertsEnabled={gradeAlertsEnabled}
+            onToggleGradeAlerts={onToggleGradeAlerts}
+            {...notificationSettings}
+          />
+        )}
+
+        {/* Export / import des données locales. */}
+        <section className="bg-white rounded-2xl border border-slate-100 p-4">
+          <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
+            {t('storage.page.exportImport')}
+          </h2>
+          <p className="text-xs text-slate-500 mb-3">
+            {t('storage.page.exportImportBody', { count: getNotesCount() })}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleExportData}
+              className="flex items-center justify-center gap-2 py-2.5 bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
+            >
+              <Download size={14} /> {t('storage.page.export')}
+            </button>
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              className="flex items-center justify-center gap-2 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all active:scale-[0.98]"
+            >
+              <Upload size={14} /> {t('storage.page.import')}
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImportFileChange}
+              className="hidden"
+            />
+          </div>
+          {importFeedback && (
+            <p className={`mt-2 text-xs flex items-center gap-1.5 ${importFeedback.type === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>
+              {importFeedback.type === 'success' && <CheckCircle2 size={13} />}
+              {importFeedback.message}
+            </p>
+          )}
+        </section>
+
+        {/* Vue d'ensemble : suivi Trusti + espace total réellement occupé
+            par les apps elles-mêmes (détail par note dans la section suivante). */}
+        <section className="bg-white rounded-2xl border border-slate-100 p-4">
+          <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
+            {t('storage.page.onDevice')}
+          </h2>
+          <p className="text-xs text-slate-500 mb-3">
+            {t('storage.page.onDeviceBody')}
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            <StatTile value={myAppsCount} label={t('storage.page.tracked')} />
+            <StatTile value={migrationsCount} label={t('storage.page.migrations')} />
+            <StatTile
+              value={usageAccessGranted && appSizes ? formatBytes(totalDeviceBytes) : '—'}
+              label={t('storage.page.totalSpace')}
+            />
+          </div>
         </section>
 
         {/* Réinitialisation des données Trusti */}

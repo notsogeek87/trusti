@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "È ora di fare ordine tra le app?",
+    reviewBody: "Scopri quali app occupano più spazio e controlla il loro TrustiScore prima di decidere quali tenere.",
+    tab: "Spazio",
+    settings: "Impostazioni",
+    largest: "App più grande",
     confirmIrreversible: "Conferma: azione irreversibile",
     empty: "Svuota",
     exportFailed: "Esportazione non riuscita.",

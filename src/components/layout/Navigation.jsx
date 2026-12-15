@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, BookmarkCheck, Award } from 'lucide-react';
+import { Globe, BookmarkCheck, Award, HardDrive } from 'lucide-react';
 import { TABS } from '../../constants/tabs';
 import { useIsMobile } from '../../contexts/ViewModeContext';
 import { t } from '../../i18n/index.js';
@@ -30,6 +30,14 @@ const TABS_CONFIG = [
     activeBg: 'bg-emerald-50',
     inactiveColor: 'text-slate-400 hover:text-emerald-400',
   },
+  {
+    id: TABS.STORAGE,
+    labelKey: 'storage.page.tab',
+    icon: HardDrive,
+    activeColor: 'text-cyan-700',
+    activeBg: 'bg-cyan-50',
+    inactiveColor: 'text-slate-400 hover:text-cyan-600',
+  },
 ];
 
 const Navigation = ({ activeTab, onTabChange, myAppsCount }) => {
@@ -37,14 +45,15 @@ const Navigation = ({ activeTab, onTabChange, myAppsCount }) => {
 
   if (isMobile) {
     return (
-      <nav className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-white/60 py-3 px-4 max-w-md mx-auto flex justify-around items-center z-40 rounded-t-[2.5rem] shadow-2xl">
+      <nav className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-white/60 py-3 px-1 max-w-md mx-auto flex justify-around items-center z-40 rounded-t-[2.5rem] shadow-2xl">
         {TABS_CONFIG.map(({ id, labelKey, icon: Icon, activeColor, inactiveColor, badge }) => {
           const active = activeTab === id;
           return (
             <button
               key={id}
+              aria-current={active ? 'page' : undefined}
               onClick={() => onTabChange(id)}
-              className={`flex flex-col items-center gap-1 transition-all ${active ? activeColor : inactiveColor}`}
+              className={`flex flex-1 min-w-0 flex-col items-center gap-1 transition-all ${active ? activeColor : inactiveColor}`}
             >
               <div className="relative">
                 <Icon size={active && id === TABS.APPLICATIONS ? 28 : 22} className="transition-all" />
@@ -54,7 +63,7 @@ const Navigation = ({ activeTab, onTabChange, myAppsCount }) => {
                   </span>
                 )}
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest">{t(labelKey)}</span>
+              <span className="text-[10px] font-black tracking-tight">{t(labelKey)}</span>
             </button>
           );
         })}
@@ -75,6 +84,7 @@ const Navigation = ({ activeTab, onTabChange, myAppsCount }) => {
           return (
             <button
               key={id}
+              aria-current={active ? 'page' : undefined}
               onClick={() => onTabChange(id)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-sm transition-all text-left w-full
                 ${active ? `${activeColor} ${activeBg}` : inactiveColor}`}

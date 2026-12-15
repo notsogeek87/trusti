@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "Vamos rever as tuas apps?",
+    reviewBody: "Vê quais ocupam mais espaço e consulta o TrustiScore antes de decidires quais manter.",
+    tab: "Espaço",
+    settings: "Definições",
+    largest: "Maior app",
     confirmIrreversible: "Confirmar: ação irreversível",
     empty: "Esvaziar",
     exportFailed: "A exportação falhou.",

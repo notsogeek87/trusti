@@ -1,5 +1,10 @@
 export default {
   page: {
+    reviewTitle: "Un peu de tri dans vos applis ?",
+    reviewBody: "Repérez les applis qui prennent le plus de place et vérifiez leur TrustiScore avant de décider lesquelles garder.",
+    tab: "Stockage",
+    settings: "Réglages",
+    largest: "Appli suivie la plus volumineuse",
     confirmIrreversible: "Confirmer — action irréversible",
     empty: "Vider",
     exportFailed: "Échec de l'export.",
