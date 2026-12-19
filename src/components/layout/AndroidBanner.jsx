@@ -4,26 +4,33 @@ import { t } from '../../i18n/index.js';
 import { isNativeAndroid } from '../../utils/platform';
 import { androidIntent, PLAY_STORE } from '../../utils/androidLink';
 
-const key = 'trusti.androidBannerUntil';
-let dismissed = false;
+const key = 'trusti.androidBannerDismissedAt';
+const day = 86400000;
+let dismissedAt = 0;
 
 export default function AndroidBanner({ appId, tab, aboveNav }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    if (isNativeAndroid || dismissed || !/\bAndroid\b/i.test(navigator.userAgent)) return;
+    if (isNativeAndroid || !/\bAndroid\b/i.test(navigator.userAgent)) return;
     try {
-      if (Number(localStorage.getItem(key)) > Date.now()) return;
+      // L'ancienne version stockait une échéance à 30 jours.
+      const saved = localStorage.getItem(key);
+      const closedAt = saved === null
+        ? Number(localStorage.getItem('trusti.androidBannerUntil')) - 30 * day
+        : Number(saved);
+      dismissedAt = Math.max(dismissedAt, closedAt || 0);
     } catch { /* Stockage désactivé */ }
+    if (Date.now() < dismissedAt + 2 * day) return;
     const timer = setTimeout(() => setVisible(true), 4000);
     return () => clearTimeout(timer);
   }, []);
 
   if (!visible) return null;
   function close() {
-    dismissed = true;
+    dismissedAt = Date.now();
     setVisible(false);
     try {
-      localStorage.setItem(key, String(Date.now() + 30 * 86400000));
+      localStorage.setItem(key, String(dismissedAt));
     } catch { /* La fermeture reste valable pour cette visite. */ }
   }
 
