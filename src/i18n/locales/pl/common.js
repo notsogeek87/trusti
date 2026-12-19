@@ -1,5 +1,6 @@
 export default {
-  openTrusti: "Otwórz Trusti",
+  openTrusti: "Otwórz w aplikacji",
+  androidPitch: "Sprawdź oceny swoich aplikacji.",
   language: "Język",
   languageChange: "Zmień język",
   siteUrl: "https://trusti-score.eu/pl/",

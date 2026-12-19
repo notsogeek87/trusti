@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Smartphone, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { t } from '../../i18n/index.js';
 import { isNativeAndroid } from '../../utils/platform';
-import { androidIntent, PLAY_STORE } from '../../utils/androidLink';
+import { androidIntent } from '../../utils/androidLink';
 
 const key = 'trusti.androidBannerDismissedAt';
 const day = 86400000;
@@ -35,17 +35,25 @@ export default function AndroidBanner({ appId, tab, aboveNav }) {
   }
 
   return (
-    <div className="h-20">
-      <aside className="fixed inset-x-3 z-30 mx-auto flex max-w-sm items-center rounded-2xl bg-slate-900 p-1 text-white shadow-xl ring-1 ring-white/20"
-        style={{ bottom: aboveNav ? '6rem' : 'calc(12px + env(safe-area-inset-bottom))' }}>
-        <a href={androidIntent(appId, tab)} className="flex min-h-12 flex-1 items-center gap-2 pl-3 text-sm font-bold">
-          <Smartphone size={20} aria-hidden="true" />
+    <div className="h-40">
+      <aside
+        className="fixed inset-x-3 z-30 mx-auto max-w-sm rounded-3xl border border-white/80 bg-white/95 p-3 shadow-[0_8px_32px_rgba(30,41,59,0.16)] ring-1 ring-indigo-100/70 backdrop-blur-md motion-safe:animate-[slide-up_250ms_ease-out]"
+        style={{ bottom: aboveNav ? '6rem' : 'calc(12px + env(safe-area-inset-bottom))' }}
+      >
+        <div className="flex items-center gap-3">
+          <img src="/icons/icon-192.png" alt="" className="h-12 w-12 rounded-2xl" />
+          <div className="flex-1">
+            <strong className="block text-base font-extrabold text-slate-900">Trusti</strong>
+            <p className="text-xs leading-4 text-slate-600">{t('common.androidPitch')}</p>
+          </div>
+          <button type="button" onClick={close} className="-mr-1 grid h-11 w-11 place-items-center rounded-full text-slate-500 hover:bg-slate-100" aria-label={t('modals.common.close')}>
+            <X size={18} />
+          </button>
+        </div>
+        <a href={androidIntent(appId, tab)} className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-3 text-center text-sm font-bold text-white hover:bg-indigo-700 active:bg-indigo-800">
           {t('common.openTrusti')}
+          <ArrowUpRight size={18} aria-hidden="true" />
         </a>
-        <a href={PLAY_STORE} className="rounded-xl bg-indigo-600 px-3 py-3 text-xs font-bold">Google Play</a>
-        <button type="button" onClick={close} className="grid h-11 w-11 place-items-center" aria-label={t('modals.common.close')}>
-          <X size={18} />
-        </button>
       </aside>
     </div>
   );
