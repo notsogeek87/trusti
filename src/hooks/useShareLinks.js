@@ -1,3 +1,6 @@
+import { App as CapacitorApp } from '@capacitor/app';
+import { isNativeAndroid } from '../utils/platform';
+import { androidDestination } from '../utils/androidLink';
 import { useState, useEffect, useCallback } from 'react';
 import { TABS } from '../constants/tabs';
 import { API_URL, appsUrl } from '../utils/apiConfig';
@@ -9,7 +12,7 @@ import { t } from '../i18n/index.js';
  * `?apps=...` et/ou `?mig=...` proposent l'import d'une sélection. L'URL est
  * nettoyée ensuite.
  */
-export const useShareLinks = ({ openAppDetail, closeStorageManager, addMyApps, importMigrations, setActiveTab, toast }) => {
+export const useShareLinks = ({ onAndroidDestination, openAppDetail, closeStorageManager, addMyApps, importMigrations, setActiveTab, toast }) => {
   const [pendingImport, setPendingImport] = useState(null);
 
   // L'app partagée n'est pas forcément dans la page de liste déjà chargée :
@@ -47,6 +50,27 @@ export const useShareLinks = ({ openAppDetail, closeStorageManager, addMyApps, i
     if (sharedAppId || appIds.length > 0 || migrations.length > 0) {
       clearShareParams();
     }
+  }, []);
+
+  useEffect(() => {
+    if (!isNativeAndroid) return;
+    let active = true;
+    let received = false;
+    const open = (event) => {
+      const destination = androidDestination(event?.url);
+      if (!active || !destination) return;
+      received = true;
+      onAndroidDestination(destination);
+      if (destination.appId) openSharedApp(destination.appId);
+    };
+    const listener = CapacitorApp.addListener('appUrlOpen', open);
+    CapacitorApp.getLaunchUrl().then(event => {
+      if (!received) open(event);
+    }).catch(console.warn);
+    return () => {
+      active = false;
+      listener.then(handle => handle.remove()).catch(console.warn);
+    };
   }, []);
 
   // Confirmation de l'import : la sélection est appliquée sur cet appareil

@@ -1,4 +1,5 @@
 export default {
+  openTrusti: "Otwórz Trusti",
   language: "Język",
   languageChange: "Zmień język",
   siteUrl: "https://trusti-score.eu/pl/",

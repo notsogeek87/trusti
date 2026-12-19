@@ -31,6 +31,7 @@ import { isNativeAndroid } from './utils/platform';
 import { screenPath, trackScreen } from './utils/analytics';
 
 // Layout
+import AndroidBanner from './components/layout/AndroidBanner';
 import Header from './components/layout/Header';
 import Navigation from './components/layout/Navigation';
 import SplashScreen from './components/layout/SplashScreen';
@@ -210,6 +211,15 @@ const App = () => {
   }, [closeAppDetailOnly]);
 
   const { pendingImport, confirmImport, cancelImport } = useShareLinks({
+    onAndroidDestination: ({ tab }) => {
+      setShowLandingPage(false);
+      setShowInbox(false);
+      closeStorageManager();
+      if (tab) {
+        setSelectedApp(null);
+        setActiveTab(tab);
+      }
+    },
     openAppDetail,
     closeStorageManager,
     addMyApps,
@@ -484,6 +494,7 @@ const App = () => {
           allApps={apps}
           resumeMigration={resumeMigrationId === selectedApp.id}
         />
+        <AndroidBanner appId={selectedApp.id} />
         {rescanPrompts}
         {migrationSelector}
       </ViewModeContext.Provider>
@@ -737,6 +748,9 @@ const App = () => {
               {/* Espace pour que la barre de sélection ne masque pas la dernière carte */}
               {canSelect && selection.isSelecting && <div className="h-20" aria-hidden="true" />}
             </div>
+            {!selection.isSelecting && !flow.showWelcomeModal && (
+              <AndroidBanner tab={activeTab} aboveNav={isMobile} />
+            )}
           </main>
         </div>
 

@@ -1,4 +1,5 @@
 export default {
+  openTrusti: "Trusti openen",
   language: "Taal",
   languageChange: "Taal wijzigen",
   siteUrl: "https://trusti-score.eu/nl/",
