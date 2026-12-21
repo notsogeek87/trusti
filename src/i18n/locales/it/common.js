@@ -1,5 +1,10 @@
 export default {
   openTrusti: "Apri nell’app",
+  iosPitch: "Aggiungi Trusti alla schermata Home.",
+  iosInstall: "Installa Trusti",
+  iosShare: "In Safari, tocca Condividi. Se necessario, apri prima il menu ⋯.",
+  iosHome: "Scorri e tocca “Aggiungi alla schermata Home”.",
+  iosAdd: "Attiva “Apri come app web” se disponibile, poi tocca “Aggiungi”.",
   androidPitch: "Scopri i voti delle tue app.",
   language: "Lingua",
   languageChange: "Cambia lingua",

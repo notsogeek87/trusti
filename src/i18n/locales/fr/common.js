@@ -1,5 +1,10 @@
 export default {
   openTrusti: "Ouvrir dans l’application",
+  iosPitch: "Ajoutez Trusti à votre écran d’accueil.",
+  iosInstall: "Installer Trusti",
+  iosShare: "Dans Safari, touchez Partager. Si besoin, ouvrez d’abord le menu ⋯.",
+  iosHome: "Faites défiler et touchez « Sur l’écran d’accueil ».",
+  iosAdd: "Activez « Ouvrir comme app web » si proposé, puis touchez « Ajouter ».",
   androidPitch: "Découvrez les notes de vos applications.",
   language: "Langue",
   languageChange: "Changer de langue",

@@ -1,5 +1,10 @@
 export default {
   openTrusti: "Openen in de app",
+  iosPitch: "Zet Trusti op je beginscherm.",
+  iosInstall: "Trusti installeren",
+  iosShare: "Tik in Safari op ‘Deel’. Open zo nodig eerst het menu ⋯.",
+  iosHome: "Scrol en tik op ‘Zet op beginscherm’.",
+  iosAdd: "Schakel ‘Open als webapp’ in indien beschikbaar en tik op ‘Voeg toe’.",
   androidPitch: "Bekijk de scores van je apps.",
   language: "Taal",
   languageChange: "Taal wijzigen",

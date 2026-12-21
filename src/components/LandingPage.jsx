@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, ArrowRight, Lock, Globe, Eye, CheckCircle, BookOpen, X, Building2, Smartphone } from 'lucide-react';
 import { GRADE_INFO } from '../constants/grades';
-import { isNativeAndroid } from '../utils/platform';
+import { isNativeAndroid, isIOSWeb } from '../utils/platform';
 import { STANDALONE_URLS } from '../utils/standalonePage';
 import HostingCredit from './ui/HostingCredit';
 import { t } from '../i18n/index.js';
@@ -55,7 +55,7 @@ const LandingPage = ({ onClose }) => {
                 <ArrowRight size={18} className="text-indigo-100 group-hover:translate-x-1 transition-transform" />
               </a>
 
-              {!isNativeAndroid && (
+              {!isNativeAndroid && !isIOSWeb && (
                 <a
                   href="https://play.google.com/store/apps/details?id=eu.trusti.app"
                   target="_blank"

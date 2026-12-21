@@ -1,5 +1,10 @@
 export default {
   openTrusti: "Otwórz w aplikacji",
+  iosPitch: "Dodaj Trusti do ekranu początkowego.",
+  iosInstall: "Zainstaluj Trusti",
+  iosShare: "W Safari stuknij Udostępnij. W razie potrzeby otwórz najpierw menu ⋯.",
+  iosHome: "Przewiń i stuknij „Do ekranu początkowego”.",
+  iosAdd: "Włącz „Otwórz jako aplikację www”, jeśli ta opcja jest dostępna, i stuknij „Dodaj”.",
   androidPitch: "Sprawdź oceny swoich aplikacji.",
   language: "Język",
   languageChange: "Zmień język",
