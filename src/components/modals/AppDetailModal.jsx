@@ -268,7 +268,7 @@ const AppDetailModal = ({ app, isInMyApps, onToggleMyApp, onClose, onSelectApp, 
       </div>
       <div className="flex-grow min-w-0">
         <h4 className="font-black text-sm text-slate-900">{relatedApp.name}</h4>
-        <p className="text-[11px] text-slate-500 line-clamp-1">{relatedApp.reason}</p>
+        <p className="text-[11px] text-slate-500 line-clamp-1">{relatedApp.reason?.trim() || relatedApp.description}</p>
         {isTeamPick && relatedApp.teamPickReason && (
           <p className="text-[11px] text-slate-700 mt-1.5 bg-white/70 rounded-lg px-2 py-1">🙌 <b>{t('appDetail.detail.weLoveIt')}</b> {relatedApp.teamPickReason}</p>
         )}
