@@ -15,3 +15,10 @@ test('Android accepte les onglets publics et refuse les autres destinations', ()
     assert.equal(androidDestination(url), null);
   }
 });
+
+test('les vues de fiche autorisées survivent au passage web vers Android', () => {
+  for (const view of ['migration', 'alternatives']) {
+    assert.deepEqual(androidDestination(androidIntent('gmail', null, view).split('#Intent;')[0].replace('intent:', 'trusti:')), { appId: 'gmail', view });
+  }
+  assert.deepEqual(androidDestination('trusti://open/?app=gmail&view=inconnue'), { appId: 'gmail' });
+});

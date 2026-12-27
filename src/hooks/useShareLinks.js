@@ -1,5 +1,6 @@
 import { App as CapacitorApp } from '@capacitor/app';
 import { isNativeAndroid } from '../utils/platform';
+import { parseAppView } from '../utils/appShareLink';
 import { androidDestination } from '../utils/androidLink';
 import { useState, useEffect, useCallback } from 'react';
 import { TABS } from '../constants/tabs';
@@ -17,7 +18,7 @@ export const useShareLinks = ({ onAndroidDestination, openAppDetail, closeStorag
 
   // L'app partagée n'est pas forcément dans la page de liste déjà chargée :
   // on la charge par son ID.
-  const openSharedApp = useCallback(async (appId) => {
+  const openSharedApp = useCallback(async (appId, linkView) => {
     try {
       const response = await fetch(appsUrl(`ids=${encodeURIComponent(appId)}`));
       const data = await response.json();
@@ -29,6 +30,7 @@ export const useShareLinks = ({ onAndroidDestination, openAppDetail, closeStorag
       closeStorageManager();
       openAppDetail({
         ...found,
+        linkView,
         id: String(found.id),
         replacesAppId: found.replacesAppId ? String(found.replacesAppId) : undefined,
         replacesAppIds: found.replacesAppIds ? found.replacesAppIds.map(String) : undefined,
@@ -43,7 +45,7 @@ export const useShareLinks = ({ onAndroidDestination, openAppDetail, closeStorag
     const sharedAppId = getSharedAppIdFromUrl();
     const { appIds, migrations } = parseShareParams();
     if (sharedAppId) {
-      openSharedApp(sharedAppId);
+      openSharedApp(sharedAppId, parseAppView(window.location.search));
     } else if (appIds.length > 0 || migrations.length > 0) {
       setPendingImport({ appIds, migrations });
     }
@@ -61,7 +63,7 @@ export const useShareLinks = ({ onAndroidDestination, openAppDetail, closeStorag
       if (!active || !destination) return;
       received = true;
       onAndroidDestination(destination);
-      if (destination.appId) openSharedApp(destination.appId);
+      if (destination.appId) openSharedApp(destination.appId, destination.view);
     };
     const listener = CapacitorApp.addListener('appUrlOpen', open);
     CapacitorApp.getLaunchUrl().then(event => {

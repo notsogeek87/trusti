@@ -14,6 +14,7 @@ import useAssessment from '../../hooks/useAssessment';
 import AssessmentDetail from '../assessment/AssessmentDetail';
 import AppEventsList from '../assessment/AppEventsList';
 import { getNote, setNote as saveNote } from '../../utils/notesStorage';
+import { compareAlternatives } from '../../utils/alternatives';
 import { canStartMigration } from '../../utils/migrationGuide';
 import MigrationGuideModal from './MigrationGuideModal';
 import AppIconImage from '../ui/AppIconImage';
@@ -161,20 +162,29 @@ const AppDetailModal = ({ app, isInMyApps, onToggleMyApp, onClose, onSelectApp, 
 
   // Utiliser directement les relations calculées par le serveur
   // alternativeAppIds = apps avec meilleur score dans la même catégorie
-  const alternatives = availableApps.filter(altApp => 
+  const alternatives = availableApps.filter(altApp =>
     app.alternativeAppIds && app.alternativeAppIds.includes(String(altApp.id))
-  );
-  
+  ).sort(compareAlternatives);
+
+  const alternativesBlock = useRef(null);
   // « Reprendre » depuis « Migrations en cours » : le parcours s'ouvre dès que les
   // alternatives sont chargées (une seule fois).
   const resumeHandled = useRef(false);
   useEffect(() => {
-    if (!resumeMigration || resumeHandled.current || isLoadingRelations) return;
-    if (canStartMigration(app, alternatives)) {
+    if (resumeHandled.current || isLoadingRelations || !alternatives.length) return;
+    if (!resumeMigration && !app.linkView) return;
+    // Attendre le premier chargement des relations, même en cas de liste partielle.
+    const frame = requestAnimationFrame(() => {
       resumeHandled.current = true;
-      setShowMigrationGuide(true);
-    }
-  }, [resumeMigration, isLoadingRelations, alternatives.length]); // eslint-disable-line react-hooks/exhaustive-deps
+      if ((resumeMigration || app.linkView === 'migration') && canStartMigration(app, alternatives)) {
+        setShowMigrationGuide(true);
+      } else {
+        alternativesBlock.current?.focus({ preventScroll: true });
+        alternativesBlock.current?.scrollIntoView({ block: 'start' });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [resumeMigration, app.linkView, isLoadingRelations, alternatives.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // replacesAppIds = apps avec pire score dans la même catégorie
   const replacedApps = availableApps.filter(replacedApp => 
@@ -497,7 +507,7 @@ const AppDetailModal = ({ app, isInMyApps, onToggleMyApp, onClose, onSelectApp, 
 
           {/* Alternatives */}
           {((isLoadingRelations && app.alternativeAppIds?.length > 0) || alternatives.length > 0) && (
-            <div className="mb-4 relative">
+            <div ref={alternativesBlock} tabIndex={-1} className="mb-4 relative scroll-mt-20">
               {!isLoadingRelations && (
                 <div className="absolute -top-2 -right-2 z-10">
                   <div className="bg-indigo-600 text-white text-xs font-black px-2.5 py-1 rounded-full shadow-lg animate-bounce">

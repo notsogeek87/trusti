@@ -140,6 +140,7 @@ export const clearShareParams = () => {
   const url = new URL(window.location.href);
   url.searchParams.delete('apps');
   url.searchParams.delete('mig');
+  if (url.searchParams.has(SHARED_APP_PARAM)) url.searchParams.delete('view');
   url.searchParams.delete(SHARED_APP_PARAM);
   window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
 };

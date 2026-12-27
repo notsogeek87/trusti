@@ -15,6 +15,11 @@ import { t } from '../i18n/index.js';
 export const PUBLIC_SITE_URL = 'https://app.trusti-score.eu';
 
 /** Paramètre d'URL désignant la fiche d'une app partagée. */
+export function parseAppView(search) {
+  const view = new URLSearchParams(search).get('view');
+  return view === 'alternatives' || view === 'migration' ? view : undefined;
+}
+
 export const SHARED_APP_PARAM = 'app';
 
 /**

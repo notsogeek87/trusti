@@ -27,6 +27,7 @@ COPY api ./api
 COPY server ./server
 # Logique pure partagée avec le front (filtres avancés : src/utils/appProfiles.js)
 COPY src/constants/assessmentFacts.js ./src/constants/assessmentFacts.js
+COPY src/utils/alternatives.js ./src/utils/alternatives.js
 COPY src/utils/appProfiles.js ./src/utils/appProfiles.js
 COPY --from=build /app/dist ./dist
 USER node
