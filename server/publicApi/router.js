@@ -9,6 +9,7 @@
  *
  * Les accès base sont injectés (`deps`) pour pouvoir tester le routeur sans base.
  */
+import { compareAlternatives } from '../../src/utils/alternatives.js';
 import express from 'express';
 import { createRateLimiter, createApiCache } from '../protection.js';
 import { normalizeContentLang } from '../contentTranslations.js';
@@ -177,8 +178,9 @@ export function createPublicApiRouter({
       if (!row) return;
       const ids = await db.getAlternativeIds(row.id);
       const rows = await db.getAppsByIds(ids);
-      const apps = (await publicApps(req, rows))
-        .sort((a, b) => String(a.grade).localeCompare(String(b.grade)) || a.name.localeCompare(b.name));
+      // Garder les champs de classement internes hors de la réponse publique.
+      const candidate = r => ({ id: r.id, grade: r.trusti_score, popularity: r.popularity, isTeamPick: r.is_team_pick });
+      const apps = await publicApps(req, rows.slice().sort((a,b) => compareAlternatives(candidate(a), candidate(b))));
       res.json(envelope(apps, langMeta(req)));
     } catch (error) {
       next(error);

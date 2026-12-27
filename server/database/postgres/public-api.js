@@ -55,7 +55,7 @@ export async function getPublicAppsByIds(ids) {
   const list = (ids || []).map(String);
   if (list.length === 0) return [];
   return sql`
-    SELECT a.id, a.name, a.trusti_score, a.category, a.developer, a.jurisdiction,
+    SELECT a.popularity, a.is_team_pick, a.id, a.name, a.trusti_score, a.category, a.developer, a.jurisdiction,
            a.is_european, a.is_open_source, a.license, a.website, a.icon, a.reason,
            a.description, a.play_store_url, a.apple_store_url, a.f_droid_url,
            a.github_url, a.other_store_url, a.updated_at::text AS updated_at,

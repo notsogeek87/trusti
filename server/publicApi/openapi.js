@@ -76,7 +76,7 @@ export const openApiSpec = {
     '/apps/{id}/alternatives': {
       get: {
         summary: 'Alternatives mieux notées',
-        description: 'Apps strictement mieux notées de la même catégorie, plus les alternatives choisies par l\'équipe. Triées par note puis par nom.',
+        description: 'Apps strictement mieux notées de la même catégorie, plus les alternatives choisies par l\'équipe. Choix de l’équipe, puis note, popularité et identifiant.',
         parameters: [idParam, langParam],
         responses: { 200: ok({ type: 'array', items: ref('App') }), ...errors(401, 404, 429) },
       },
