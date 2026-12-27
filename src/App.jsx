@@ -494,7 +494,7 @@ const App = () => {
           allApps={apps}
           resumeMigration={resumeMigrationId === selectedApp.id}
         />
-        <AndroidBanner appId={selectedApp.id} />
+        <AndroidBanner appId={selectedApp.id} view={selectedApp.linkView} />
         {rescanPrompts}
         {migrationSelector}
       </ViewModeContext.Provider>

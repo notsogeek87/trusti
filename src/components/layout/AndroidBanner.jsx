@@ -8,7 +8,7 @@ const key = isIOSWeb ? 'trusti.iosBannerDismissedAt' : 'trusti.androidBannerDism
 const day = 86400000;
 let dismissedAt = 0;
 
-export default function AndroidBanner({ appId, tab, aboveNav }) {
+export default function AndroidBanner({ appId, tab, aboveNav, view }) {
   const guide = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -58,7 +58,7 @@ export default function AndroidBanner({ appId, tab, aboveNav }) {
             {t('common.iosInstall')}
           </button>
         ) : (
-            <a href={androidIntent(appId, tab)} className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-3 text-center text-sm font-bold text-white hover:bg-indigo-700 active:bg-indigo-800">
+            <a href={androidIntent(appId, tab, view)} className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-3 text-center text-sm font-bold text-white hover:bg-indigo-700 active:bg-indigo-800">
               {t('common.openTrusti')}
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>

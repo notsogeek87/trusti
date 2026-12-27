@@ -10,13 +10,18 @@
 // l'ordre dépend de la pagination/du chargement de la liste d'apps.
 export const GRADE_PRIORITY = { A: 1, B: 2, C: 3, D: 4, E: 5 };
 
+function byGradeAndPopularity(a, b) {
+  return (GRADE_PRIORITY[a.grade] || 999) - (GRADE_PRIORITY[b.grade] || 999)
+    || (a.popularity ?? Infinity) - (b.popularity ?? Infinity)
+    || String(a.id).localeCompare(String(b.id), 'en');
+}
+
+export function compareAlternatives(a, b) {
+  return Number(Boolean(b.isTeamPick)) - Number(Boolean(a.isTeamPick)) || byGradeAndPopularity(a, b);
+}
+
 export function pickBestAlternative(candidates) {
-  if (!candidates || candidates.length === 0) return undefined;
-  return candidates.slice().sort((a, b) => {
-    const gradeDiff = (GRADE_PRIORITY[a.grade] || 999) - (GRADE_PRIORITY[b.grade] || 999);
-    if (gradeDiff !== 0) return gradeDiff;
-    return (a.popularity ?? 9999) - (b.popularity ?? 9999);
-  })[0];
+  return candidates?.slice().sort(byGradeAndPopularity)[0];
 }
 
 // Alternative mise en avant par défaut : le « choix de l'équipe » s'il fait
@@ -24,7 +29,7 @@ export function pickBestAlternative(candidates) {
 // règle ci-dessus. Utilisée par « Mes Apps » et la migration guidée.
 export function pickRecommendedAlternative(candidates) {
   if (!candidates || candidates.length === 0) return undefined;
-  return candidates.find(c => c.isTeamPick) || pickBestAlternative(candidates);
+  return candidates.slice().sort(compareAlternatives)[0];
 }
 
 // true si `a` a un grade strictement meilleur que `b` (A < B < ... au sens priorité)

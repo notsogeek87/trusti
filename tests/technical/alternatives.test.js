@@ -16,3 +16,9 @@ test('sans choix de l\'équipe, la règle meilleur grade puis popularité s\'app
   assert.equal(pickRecommendedAlternative([]), undefined);
   assert.equal(pickRecommendedAlternative(undefined), undefined);
 });
+
+test('le classement est stable lorsque deux choix de l’équipe ont le même grade', () => {
+  const other = { ...signal, id: 'other', popularity: 12 };
+  assert.equal(pickRecommendedAlternative([other, signal, olvid]), signal);
+  assert.equal(pickRecommendedAlternative([signal, other, olvid]), signal);
+});
