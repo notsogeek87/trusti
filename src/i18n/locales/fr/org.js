@@ -1,4 +1,22 @@
 export default {
+  transition: {
+    title: "Plan de transition",
+    quick: "Dès maintenant",
+    prepare: "À préparer",
+    later: "À long terme",
+    backup: "Tester l’export et la restauration des données dans {name}.",
+    pilot: "Faire tester {target} à une équipe en conservant {name} comme solution de repli.",
+    search: "Définir les fonctions indispensables dans {name} avant de chercher un remplaçant.",
+    review: "À chaque renouvellement, revoir la dépendance aux éditeurs. Migrer par lots après validation des essais.",
+    estimate: "Coûts et difficulté à estimer selon les volumes, contrats et besoins de formation.",
+    source: "Sources : fiches du catalogue pro Trusti et déclarations locales. La priorité dépend de l’importance métier puis de la note. Les TrustiScores restent inchangés.",
+    chosen: "Alternative sélectionnée par Trusti",
+    category: "Piste par catégorie",
+    check: "Vérifier l’éligibilité et les intégrations.",
+    files: "Tester les formats et les droits de partage.",
+    mail: "Vérifier la reprise des messages et contacts.",
+    open: "Code ouvert",
+  },
   kits: {
     k001: "Association",
     k002: "Loi 1901, collectif, club, fédération locale…",

@@ -4,7 +4,8 @@ import { GRADES, GRADE_COLORS } from '../../constants/grades';
 import { CRITICALITY_LEVELS, DEFAULT_CRITICALITY } from '../../constants/proFamilies';
 import ScoreIndicator from '../ui/ScoreIndicator';
 import ProAppIcon from './ProAppIcon';
-import { t } from '../../i18n/index.js';
+import { alternativeNote, transitionSteps } from '../../utils/organisationAssessment';
+import { formatDate, t } from '../../i18n/index.js';
 
 const ORG_GRADE_LABEL = {
   A: t('org.result.k001'),
@@ -186,12 +187,27 @@ const OrganisationResult = ({ selectedApps, criticality, summary, plan, onCritic
         </ul>
       </section>
 
+      <section className="bg-white/90 rounded-2xl p-5 shadow-sm break-words">
+        <h3 className="font-black text-slate-800">{t('org.transition.title')} · {formatDate(new Date())}</h3>
+        <dl className="my-3 space-y-3">
+          {transitionSteps(plan).map(([label, action], index) => (
+            <div key={index} className="border-l-2 border-indigo-300 pl-3">
+              <dt className="text-xs font-bold text-indigo-700">{label}</dt>
+              <dd className="text-sm text-slate-800">{action}</dd>
+            </div>
+          ))}
+        </dl>
+        {plan.length > 0 && <p className="text-sm font-bold text-slate-700">{t('org.transition.estimate')}</p>}
+        <p className="mt-2 text-xs text-slate-600">{t('org.transition.source')}</p>
+        <p className="mt-1 text-xs text-slate-600">{t('org.pdf.methodNote')}</p>
+      </section>
+
       {plan.length > 0 && (
         <section className="bg-white/90 rounded-2xl p-5 shadow-sm">
           <h3 className="font-black text-slate-800">{t('org.result.k022')}</h3>
           <p className="text-xs text-slate-500 mb-3">{t('org.result.k023')}</p>
           <ol className="flex flex-col divide-y divide-slate-100">
-            {plan.map(({ app, alternative, criticality: level }) => (
+            {plan.map(({ app, alternative, criticality: level }, index) => (
               <li
                 key={app.id}
                 className={`py-2.5 first:pt-0 last:pb-0 grid items-center gap-x-3 gap-y-1
@@ -199,6 +215,7 @@ const OrganisationResult = ({ selectedApps, criticality, summary, plan, onCritic
                   ${compact ? '' : 'sm:grid-cols-[minmax(0,1fr)_2.75rem_1rem_minmax(0,1fr)_auto]'}`}
               >
                 <div className="flex items-center gap-2 min-w-0">
+                  <span className="font-black text-indigo-700">{index + 1}</span>
                   <AppLink app={app} onOpenApp={onOpenApp} />
                   {level === 'vitale' && <span className="text-[10px] font-black uppercase text-rose-600 bg-rose-50 rounded px-1.5 py-0.5 shrink-0">{t('org.result.k024')}</span>}
                 </div>
@@ -211,10 +228,13 @@ const OrganisationResult = ({ selectedApps, criticality, summary, plan, onCritic
                       <AppLink app={alternative} onOpenApp={onOpenApp} muted />
                     </div>
                     <div className="justify-self-end"><ScoreIndicator grade={alternative.grade} /></div>
+                    <p className="col-span-full text-xs leading-relaxed text-slate-600">
+                      {alternativeNote(app, alternative)}
+                    </p>
                   </>
                 ) : (
                   <p className={`col-span-2 text-slate-400 italic text-sm ${compact ? 'pl-3' : 'pl-3 sm:pl-0'}`}>
-                    {t('org.result.k028')}
+                    {t('org.result.k028')} · {alternativeNote(app, alternative)}
                   </p>
                 )}
               </li>

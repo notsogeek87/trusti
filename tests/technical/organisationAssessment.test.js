@@ -7,6 +7,8 @@ import {
   editorKey,
   computeOrganisationSummary,
   buildActionPlan,
+  transitionSteps,
+  alternativeNote,
   toCsv,
   buildOrganisationExport,
   parseOrganisationImport,
@@ -148,4 +150,21 @@ test('profils : ids uniques, outils du catalogue dans l\'ordre du profil, ids in
   const byId = new Map([['zoom', { id: 'zoom' }], ['doodle', { id: 'doodle' }]]);
   assert.deepEqual(profileApps('association', byId).map(a => a.id), ['doodle', 'zoom']);
   assert.deepEqual(profileApps('inconnu', byId), []);
+});
+
+test('transition : la priorité métier change sans modifier les notes officielles', () => {
+  const mail = Object.freeze({ id: 'm', name: 'Atlas', grade: 'D', category: 'Email', curatedAlternativeIds: ['p'] });
+  const docs = Object.freeze({ id: 'd', name: 'Docs', grade: 'E' });
+  const target = Object.freeze({ id: 'p', name: 'Plume', grade: 'B', isOpenSource: true });
+  const apps = [mail, docs];
+  const normal = buildActionPlan(apps, [target]);
+  const vital = buildActionPlan(apps, [target], { m: 'vitale' });
+  assert.equal(normal[0].app, docs);
+  assert.equal(vital[0].app, mail);
+  assert.deepEqual(vital.map(row => row.app.grade), ['D', 'E']);
+  assert.match(alternativeNote(mail, target), /D → B.*Code ouvert.*contacts/);
+  assert.match(alternativeNote(docs, null), /fonctions indispensables/);
+  assert.match(transitionSteps(normal).flat().join(' '), /Docs.*Plume/);
+  assert.equal(transitionSteps(vital).length, 3);
+  assert.equal(transitionSteps([]).length, 1);
 });

@@ -4,9 +4,10 @@
  * Les tableaux passent automatiquement à la page suivante.
  * Testé dans tests/technical/organisationPdf.test.js.
  */
+import { buildAppShareUrl } from './appShareLink.js';
 import { GRADES, GRADE_COLORS } from '../constants/grades.js';
 import { CRITICALITY_LEVELS, DEFAULT_CRITICALITY } from '../constants/proFamilies.js';
-import { familyForCategory } from './organisationAssessment.js';
+import { alternativeNote, familyForCategory, transitionSteps } from './organisationAssessment.js';
 import { AUDIT_WEIGHTS } from '../constants/auditChecklist.js';
 import { formatDate, t } from '../i18n/index.js';
 
@@ -73,7 +74,7 @@ export function reportFilename(orgName, date = new Date()) {
  * Construit le document PDF.
  * @returns {Promise<import('jspdf').jsPDF>}
  */
-export async function buildOrganisationPdf({ orgName, profileLabel, selectedApps, criticality = {}, summary, plan = [], audit = null, help = [], date = new Date() }) {
+export async function buildOrganisationPdf({ orgName, profileLabel, selectedApps, criticality = {}, summary, plan = [], audit = null, help = [], date = new Date(), isKit = false }) {
   const [{ jsPDF }, { autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')]);
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const W = doc.internal.pageSize.getWidth();
@@ -161,6 +162,25 @@ export async function buildOrganisationPdf({ orgName, profileLabel, selectedApps
     y += 3;
   };
 
+  // Lien individuel, sans nom d'organisation ni liste d'outils dans l'URL.
+  const linkSheet = resolveApp => ({ section, row, column, cell }) => {
+    if (section !== 'body') return;
+    const app = resolveApp(row.index, column.index);
+    if (app?.id != null) doc.link(cell.x, cell.y, cell.width, cell.height, { url: buildAppShareUrl(app.id) });
+  };
+
+  if (!isKit) {
+    sectionTitle(t('org.transition.title'));
+    autoTable(doc, {
+      ...tableStyles,
+      startY: y,
+      body: transitionSteps(plan).map(row => row.map(pdfText)),
+      columnStyles: { 0: { cellWidth: 36, fontStyle: 'bold' } },
+      rowPageBreak: 'avoid',
+    });
+    y = doc.lastAutoTable.finalY + 9;
+  }
+
   // Plan d'action
   if (plan.length > 0) {
     sectionTitle(t('org.pdf.actionPlan'));
@@ -170,9 +190,15 @@ export async function buildOrganisationPdf({ orgName, profileLabel, selectedApps
       head: [['#', t('org.pdf.colCurrent'), t('org.pdf.colGrade'), t('org.pdf.colCriticality'), t('org.pdf.colAlternative'), t('org.pdf.colGrade')]],
       body: plan.map(({ app, alternative, criticality: level }, i) => [
         String(i + 1), pdfText(app.name), app.grade, levelLabel(level),
-        alternative ? pdfText(alternative.name) : t('org.pdf.noneInCatalogue'), alternative ? alternative.grade : '',
+        pdfText([
+          alternative?.name || t('org.pdf.noneInCatalogue'),
+          !isKit && alternativeNote(app, alternative).replace('→', '->'),
+        ].filter(Boolean).join('\n')),
+        alternative?.grade || '',
       ]),
-      columnStyles: { 0: { cellWidth: 8, textColor: MUTED }, 1: { fontStyle: 'bold' }, 2: { cellWidth: 12 }, 3: { cellWidth: 24 }, 5: { cellWidth: 12 } },
+      rowPageBreak: 'avoid',
+      columnStyles: { 0: { cellWidth: 8, textColor: MUTED }, 1: { fontStyle: 'bold', cellWidth: 33 }, 2: { cellWidth: 12 }, 3: { cellWidth: 24 }, 5: { cellWidth: 12 } },
+      didDrawCell: linkSheet((i, col) => col === 1 ? plan[i].app : col === 4 ? plan[i].alternative : null),
       didParseCell: colorGrades([2, 5]),
     });
     y = doc.lastAutoTable.finalY + 9;
@@ -219,7 +245,8 @@ export async function buildOrganisationPdf({ orgName, profileLabel, selectedApps
     y = doc.lastAutoTable.finalY + 9;
   }
 
-  // Annexe
+  // Garder de la place pour la méthode avec une annexe courte.
+  if (y > 218) { doc.addPage(); y = M; }
   sectionTitle(t('org.pdf.annex'));
   const sortedApps = [...selectedApps].sort((a, b) =>
     familyForCategory(a.category).label.localeCompare(familyForCategory(b.category).label, 'fr') || String(a.name).localeCompare(String(b.name), 'fr'));
@@ -231,13 +258,14 @@ export async function buildOrganisationPdf({ orgName, profileLabel, selectedApps
       pdfText(app.name), pdfText(app.developer) || '-', pdfText(familyForCategory(app.category).label), levelLabel(criticality[app.id]), app.grade,
     ]),
     columnStyles: { 0: { fontStyle: 'bold' }, 3: { cellWidth: 24 }, 4: { cellWidth: 12 } },
+    didDrawCell: linkSheet((i, col) => col === 0 ? sortedApps[i] : null),
     didParseCell: colorGrades([4]),
   });
   y = doc.lastAutoTable.finalY + 8;
 
   // Méthode
   const method = doc.setFont('helvetica', 'normal').setFontSize(8).splitTextToSize(pdfText(
-    t('org.pdf.methodNote')), W - 2 * M);
+    [!isKit && plan.length && t('org.transition.estimate'), !isKit && t('org.transition.source'), t('org.pdf.methodNote')].filter(Boolean).join(' ')), W - 2 * M);
   if (y + method.length * 3.6 > doc.internal.pageSize.getHeight() - 18) { doc.addPage(); y = M; }
   doc.setTextColor(...MUTED).text(method, M, y);
 

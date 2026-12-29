@@ -1,4 +1,22 @@
 export default {
+  transition: {
+    title: "Overstapplan",
+    quick: "Nu",
+    prepare: "Voorbereiden",
+    later: "Lange termijn",
+    backup: "Test export en herstel van gegevens van {name}.",
+    pilot: "Test {target} naast {name} met één team en plan een terugkeer.",
+    search: "Bepaal de kernfuncties van {name} voor u vervanging zoekt.",
+    review: "Controleer afhankelijkheden bij verlenging. Migreer in fasen na geslaagde tests.",
+    estimate: "Kosten en moeite nog te ramen op basis van volumes, contracten en training.",
+    source: "Bronnen: Trusti Pro en lokale invoer. Prioriteit op belang en dan score. TrustiScores blijven gelijk.",
+    chosen: "Trusti-selectie",
+    category: "Zelfde categorie",
+    check: "Controleer toegang en integraties.",
+    files: "Test formaten en deelrechten.",
+    mail: "Controleer import van berichten en contacten.",
+    open: "Open source",
+  },
   kits: {
     k001: "Vereniging",
     k002: "Vereniging, collectief, club, lokale federatie…",

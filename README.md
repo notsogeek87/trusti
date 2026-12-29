@@ -219,6 +219,7 @@ dans **[/docs](./docs/README.md)** :
 
 - [Architecture](./docs/architecture/) — dont l'[app Android native](./docs/architecture/android-native-app-scan.md)
 - [Référence API](./docs/api/README.md) — dont l'[API ouverte `/api/v1`](./docs/api/v1-partenaires.md)
+- [Évaluer une organisation et lire le bilan PDF](./docs/guides/evaluation-organisation.md)
 - [Guides](./docs/guides/) — déploiement, migration PostgreSQL, authentification, icônes, Play Store, mises à jour Android
 - [Legacy](./docs/legacy/) — documentation obsolète conservée pour l'historique
 

@@ -1,4 +1,22 @@
 export default {
+  transition: {
+    title: "Umstiegsplan",
+    quick: "Jetzt",
+    prepare: "Vorbereiten",
+    later: "Langfristig",
+    backup: "Datenexport und Wiederherstellung für {name} testen.",
+    pilot: "{target} parallel zu {name} im Team testen und Rückkehr planen.",
+    search: "Vor der Suche nach Ersatz Kernfunktionen von {name} erfassen.",
+    review: "Bei Verlängerung Anbieterabhängigkeiten prüfen. Nach erfolgreichen Tests schrittweise migrieren.",
+    estimate: "Kosten und Aufwand anhand von Datenmenge, Verträgen und Schulungsbedarf schätzen.",
+    source: "Quellen: Trusti-Pro-Katalog und lokale Angaben. Priorität nach Bedeutung, dann Note. TrustiScores bleiben gleich.",
+    chosen: "Trusti-Auswahl",
+    category: "Gleiche Kategorie",
+    check: "Zugang und Integrationen prüfen.",
+    files: "Formate und Freigaben testen.",
+    mail: "Import von Nachrichten und Kontakten prüfen.",
+    open: "Quelloffen",
+  },
   kits: {
     k001: "Verein",
     k002: "Gemeinnütziger Verein, Kollektiv, Club, lokaler Verband…",

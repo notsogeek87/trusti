@@ -1,4 +1,22 @@
 export default {
+  transition: {
+    title: "Piano di transizione",
+    quick: "Subito",
+    prepare: "Da preparare",
+    later: "A lungo termine",
+    backup: "Provare esportazione e ripristino dei dati di {name}.",
+    pilot: "Provare {target} in parallelo a {name} con un gruppo e pianificare il ripristino.",
+    search: "Elencare le funzioni essenziali di {name} prima di cercare alternative.",
+    review: "Rivedere i fornitori al rinnovo. Migrare per gruppi dopo test positivi.",
+    estimate: "Costi e difficoltà da stimare secondo volumi, contratti e formazione.",
+    source: "Fonti: catalogo pro Trusti e dati locali. Priorità per importanza e poi voto. TrustiScore invariati.",
+    chosen: "Scelta di Trusti",
+    category: "Per categoria",
+    check: "Verificare accesso e integrazioni.",
+    files: "Provare formati e permessi.",
+    mail: "Verificare importazione di messaggi e contatti.",
+    open: "Codice aperto",
+  },
   kits: {
     k001: "Associazione",
     k002: "Associazione no profit, collettivo, club, federazione locale…",

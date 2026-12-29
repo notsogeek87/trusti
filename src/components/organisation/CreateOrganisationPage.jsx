@@ -216,6 +216,7 @@ const KitResult = ({ answers, kit, catalog, onRestart, detailApp, openApp, close
   const downloadPdf = () => {
     setPdfStatus('working');
     downloadOrganisationPdf({
+      isKit: true,
       orgName: t('org.create.k022'),
       profileLabel: typeOption?.label || null,
       selectedApps: kit.apps,

@@ -219,3 +219,40 @@ export function parseOrganisationImport(data, knownIds) {
     audit: sanitizeAuditAnswers(data.audit),
   };
 }
+
+/** Étapes communes à la synthèse et au PDF. Le premier risque et le premier
+ * pilote possible peuvent concerner deux outils différents. */
+export function transitionSteps(plan) {
+  const first = plan[0];
+  const pilot = plan.find(row => row.alternative);
+  const steps = [];
+  if (first) {
+    const name = first.app.name;
+    steps.push([t('org.transition.quick'), t('org.transition.backup', { name })]);
+    if (!first.alternative) {
+      steps.push([t('org.transition.prepare'), t('org.transition.search', { name })]);
+    }
+    if (pilot) {
+      steps.push([t('org.transition.prepare'), t('org.transition.pilot', {
+        name: pilot.app.name, target: pilot.alternative.name,
+      })]);
+    }
+  }
+  steps.push([t('org.transition.later'), t('org.transition.review')]);
+  return steps;
+}
+
+export function alternativeNote(app, alternative) {
+  if (!alternative) return t('org.transition.search', { name: app.name });
+  const curated = app.curatedAlternativeIds?.some(id => String(id) === String(alternative.id));
+  const family = familyForCategory(app.category).id;
+  const check = family === 'messagerie' ? t('org.transition.mail')
+    : ['stockage', 'bureautique'].includes(family) ? t('org.transition.files')
+      : t('org.transition.check');
+  return [
+    curated ? t('org.transition.chosen') : t('org.transition.category'),
+    `TrustiScore ${app.grade} → ${alternative.grade}`,
+    alternative.isOpenSource === true && t('org.transition.open'),
+    check,
+  ].filter(Boolean).join(' · ');
+}

@@ -165,3 +165,28 @@ défaut. Pour les trois pages autonomes, `src/main.jsx` écoute l'événement Ca
 
 - L'app principale n'utilise pas `app_relations` pour ses alternatives (règle de catégorie
   seulement) : les relations choisies pendant les lots `trustillm` ne servent qu'à cette page.
+
+## Lire le bilan de transition
+
+Dans « Évaluer mon organisation », choisir les outils, ouvrir la synthèse et
+vérifier les niveaux métier avant de télécharger le PDF. « Importante » est
+la valeur par défaut. Une application D vitale passe avant une E importante.
+Ce classement détermine le premier test de restauration. Il ne modifie aucun
+TrustiScore. La note pondérée du parc est un indicateur interne.
+
+Le premier pilote vise le premier outil prioritaire qui dispose d’une piste
+mieux notée. Si une piste manque, préciser les fonctions indispensables.
+Vérifier l’accès à l’offre, les imports et les intégrations avant toute bascule.
+Un rapprochement par catégorie ne garantit pas la compatibilité. Le code
+ouvert est signalé uniquement si la fiche le confirme. Aucun devis ni mesure
+de charge ne figure dans le catalogue pro. Recueillir volumes, contrats et
+besoins de formation avant de chiffrer.
+
+Les fonctions pures `transitionSteps` et `alternativeNote` alimentent l’écran
+et le PDF. Le kit de création conserve son rapport sans étapes de migration.
+La date est celle de la génération du bilan, distincte de la validation des
+notes. Dans le PDF, cliquer sur un nom du plan ou de l’annexe ouvre sa fiche
+publique pour vérifier les sources. Ce lien contient uniquement l’identifiant
+de l’outil. Le calcul et l’export ne font aucun appel supplémentaire au
+catalogue. Le fichier contient l’inventaire et les éventuelles réponses
+d’audit synthétisées. Limiter sa diffusion aux destinataires prévus.

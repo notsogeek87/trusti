@@ -1,4 +1,22 @@
 export default {
+  transition: {
+    title: "Plan przejścia",
+    quick: "Teraz",
+    prepare: "Przygotowanie",
+    later: "Długoterminowo",
+    backup: "Sprawdź eksport i odzyskiwanie danych z {name}.",
+    pilot: "Przetestuj {target} obok {name} w jednym zespole i zaplanuj powrót.",
+    search: "Określ kluczowe funkcje {name} przed szukaniem zamiennika.",
+    review: "Przy odnowieniu sprawdź zależności od dostawców. Migruj etapami po udanych testach.",
+    estimate: "Koszt i trudność do oszacowania według ilości danych, umów i szkoleń.",
+    source: "Źródła: katalog Trusti Pro i dane lokalne. Priorytet według znaczenia, potem oceny. TrustiScore bez zmian.",
+    chosen: "Wybór Trusti",
+    category: "Ta sama kategoria",
+    check: "Sprawdź dostęp i integracje.",
+    files: "Sprawdź formaty i uprawnienia.",
+    mail: "Sprawdź import wiadomości i kontaktów.",
+    open: "Otwarty kod",
+  },
   kits: {
     k001: "Stowarzyszenie",
     k002: "Stowarzyszenie, kolektyw, klub, lokalna federacja…",

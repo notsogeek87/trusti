@@ -1,4 +1,22 @@
 export default {
+  transition: {
+    title: "Transition plan",
+    quick: "Now",
+    prepare: "Prepare",
+    later: "Long term",
+    backup: "Test data export and recovery for {name}.",
+    pilot: "Pilot {target} alongside {name} with one team and plan a rollback.",
+    search: "List essential features of {name} before seeking a replacement.",
+    review: "Review vendor dependencies at renewal. Migrate in batches after successful tests.",
+    estimate: "Estimate cost and difficulty after checking volumes, contracts and training needs.",
+    source: "Sources: Trusti Pro listings and local input. Priority follows business impact then grade. TrustiScores stay unchanged.",
+    chosen: "Trusti selection",
+    category: "Category match",
+    check: "Check eligibility and integrations.",
+    files: "Test formats and sharing permissions.",
+    mail: "Check message and contact imports.",
+    open: "Open source",
+  },
   kits: {
     k001: "Association",
     k002: "Non-profit, collective, club, local federation…",
