@@ -491,6 +491,16 @@ const AppDetailModal = ({ app, isInMyApps, onToggleMyApp, onClose, onSelectApp, 
                   <ExternalLink size={12} />
                   {t('appDetail.detail.methodology')}
                 </a>
+                <a
+                  href="https://trusti-score.eu/association"
+                  hrefLang="fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 w-fit py-2 text-xs text-indigo-600 hover:text-indigo-800 font-semibold"
+                >
+                  <ExternalLink size={12} />
+                  {t('common.aboutScore')}
+                </a>
                 {app.updatedAt && (
                   <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
                     <Calendar size={12} />

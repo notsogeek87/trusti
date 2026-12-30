@@ -8,6 +8,7 @@ export default {
   androidPitch: "Découvrez les notes de vos applications.",
   language: "Langue",
   languageChange: "Changer de langue",
+  aboutScore: "À propos de TrustiScore",
   siteUrl: "https://trusti-score.eu/",
   colon: " : ",
   unavailable: "Non disponible",

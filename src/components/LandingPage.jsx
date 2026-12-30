@@ -45,13 +45,14 @@ const LandingPage = ({ onClose }) => {
 
             <div className="mb-10">
               <a
-                href={t('common.siteUrl')}
+                href="https://trusti-score.eu/association"
+                hrefLang="fr"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:scale-105 group"
               >
                 <BookOpen size={20} className="text-indigo-100" />
-                {t('onboarding.landing.learnMore')}
+                {t('common.aboutScore')}
                 <ArrowRight size={18} className="text-indigo-100 group-hover:translate-x-1 transition-transform" />
               </a>
 
