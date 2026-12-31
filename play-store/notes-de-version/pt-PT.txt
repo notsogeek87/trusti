@@ -1,1 +1,1 @@
-A ligação para a Hyperfluid voltou ao cabeçalho. Em ecrãs pequenos, o texto mais curto deixa espaço para os botões.
+Removemos o atalho de limpeza da versão do Google Play porque o Android podia pré-selecionar ficheiros transferidos para eliminação.

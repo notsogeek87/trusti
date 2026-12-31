@@ -43,8 +43,6 @@ export default {
     title: "Limpiar el almacenamiento",
     intro: "Localiza los archivos inútiles (descargas interrumpidas, temporales, miniaturas…). El análisis se hace solo en tu teléfono y no borra nada: luego eliges qué categorías limpiar.",
     checking: "Comprobando…",
-    manage: "Liberar espacio con Android",
-    manual: "Abre Almacenamiento en los ajustes del teléfono.",
     allowAccess: "Permitir el acceso a los archivos",
     analysing: "Analizando…",
     analyseAgain: "Volver a analizar",

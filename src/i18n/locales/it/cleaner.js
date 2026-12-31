@@ -43,8 +43,6 @@ export default {
     title: "Pulisci la memoria",
     intro: "Individua i file inutili (download interrotti, file temporanei, miniature…). L'analisi avviene solo sul tuo telefono e non elimina nulla: poi scegli tu le categorie da pulire.",
     checking: "Verifica…",
-    manage: "Libera spazio con Android",
-    manual: "Apri Spazio di archiviazione nelle impostazioni del telefono.",
     allowAccess: "Consenti l'accesso ai file",
     analysing: "Analisi in corso…",
     analyseAgain: "Analizza di nuovo",

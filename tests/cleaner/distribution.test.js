@@ -16,3 +16,10 @@ test('Le nettoyage avancé suit les variantes qui déclarent l’accès aux fich
   assert.match(plugin, /return BuildConfig\.ADVANCED_CLEANER_ENABLED && Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.R/);
   assert.match(plugin, /void openAccessSettings\(PluginCall call\)\s*\{\s*if \(!isSupported\(\)\)/);
 });
+
+test('Le nettoyage reste masqué tant que le support natif n’est pas confirmé', () => {
+  const section = readFileSync(new URL('../../src/components/SystemCleanerSection.jsx', import.meta.url), 'utf8');
+  assert.match(section, /if \(!access\?\.supported\) return null;\s+return \(/);
+  assert.doesNotMatch(section, /openStorageManager/);
+  assert.doesNotMatch(read('src/main/java/eu/trusti/app/SystemCleanerPlugin.java'), /ACTION_MANAGE_STORAGE/);
+});
