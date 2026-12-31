@@ -43,6 +43,8 @@ export default {
     title: "Opslag opschonen",
     intro: "Spoort overbodige bestanden op (onderbroken downloads, tijdelijke bestanden, miniaturen…). De analyse gebeurt alleen op je telefoon en verwijdert niets: daarna kies je zelf welke categorieën je opschoont.",
     checking: "Controleren…",
+    manage: "Ruimte vrijmaken met Android",
+    manual: "Open Opslag in de instellingen van je telefoon.",
     allowAccess: "Toegang tot bestanden toestaan",
     analysing: "Bezig met analyseren…",
     analyseAgain: "Opnieuw analyseren",

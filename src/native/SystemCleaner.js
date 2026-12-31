@@ -4,6 +4,7 @@ import { registerPlugin } from '@capacitor/core';
  * Pont vers SystemCleanerPlugin (android/app/src/main/java/eu/trusti/app/SystemCleanerPlugin.java).
  * getAccessState() renvoie { supported, granted } — "Accès à tous les fichiers" (Android 11+),
  * absent du build Play Store (voir src/release/AndroidManifest.xml).
+ * openStorageManager() ouvre le gestionnaire Android sans permission spéciale.
  * openAccessSettings() ouvre l'écran système ; rappeler getAccessState() au retour.
  * scan({ filters }) renvoie { results: [{ id, count, bytes, preview: string[] }], truncated } ;
  * ne supprime rien. Les filtres viennent de src/cleaner/filters.js.

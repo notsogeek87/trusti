@@ -47,6 +47,8 @@ export default {
     title: "Wyczyść pamięć",
     intro: "Wyszukuje niepotrzebne pliki (przerwane pobrania, pliki tymczasowe, miniatury…). Analiza odbywa się tylko na twoim telefonie i niczego nie usuwa: potem sam wybierasz kategorie do wyczyszczenia.",
     checking: "Sprawdzanie…",
+    manage: "Zwolnij miejsce z Androidem",
+    manual: "Otwórz Pamięć w ustawieniach telefonu.",
     allowAccess: "Zezwól na dostęp do plików",
     analysing: "Analiza…",
     analyseAgain: "Analizuj ponownie",

@@ -43,6 +43,8 @@ export default {
     title: "Nettoyer le stockage",
     intro: "Repère les fichiers inutiles (téléchargements interrompus, temporaires, miniatures…). L'analyse se fait uniquement sur votre téléphone et ne supprime rien : vous choisissez ensuite les catégories à nettoyer.",
     checking: "Vérification…",
+    manage: "Libérer de l’espace avec Android",
+    manual: "Ouvre la rubrique Stockage dans les paramètres du téléphone.",
     allowAccess: "Autoriser l'accès aux fichiers",
     analysing: "Analyse en cours…",
     analyseAgain: "Analyser à nouveau",

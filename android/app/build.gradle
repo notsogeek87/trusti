@@ -65,11 +65,13 @@ android {
             signingConfig signingConfigs.debug
             // Les APK de test peuvent vérifier la dernière release GitHub.
             buildConfigField "boolean", "UPDATER_ENABLED", "true"
+            buildConfigField "boolean", "ADVANCED_CLEANER_ENABLED", "true"
         }
         release {
             // Build Play Store (AAB) : pas d'auto-mise à jour (src/release/AndroidManifest.xml retire
             // aussi REQUEST_INSTALL_PACKAGES, restreinte par Google Play).
             buildConfigField "boolean", "UPDATER_ENABLED", "false"
+            buildConfigField "boolean", "ADVANCED_CLEANER_ENABLED", "false"
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             if (hasReleaseKeystore) {
@@ -82,6 +84,7 @@ android {
             signingConfig = signingConfigs.findByName('githubRelease')
             // Le manifeste de src/release s’applique uniquement au build Play Store.
             buildConfigField "boolean", "UPDATER_ENABLED", "true"
+            buildConfigField "boolean", "ADVANCED_CLEANER_ENABLED", "true"
         }
     }
 }

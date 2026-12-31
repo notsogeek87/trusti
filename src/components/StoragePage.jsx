@@ -309,7 +309,7 @@ const StoragePage = ({
       </header>
 
       <main className="max-w-2xl mx-auto p-4 md:p-6 space-y-6">
-        {/* Nettoyeur de fichiers inutiles — app Android native (APK GitHub) uniquement. */}
+        {/* Nettoyeur de fichiers inutiles — app Android, gestion système ou nettoyage avancé. */}
         {isNativeAndroid && <SystemCleanerSection />}
 
         {usageAccessGranted && !isLoadingSizes && !isLoadingMyAppsData && largest && (

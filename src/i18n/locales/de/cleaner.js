@@ -43,6 +43,8 @@ export default {
     title: "Speicher aufräumen",
     intro: "Findet unnötige Dateien (abgebrochene Downloads, temporäre Dateien, Vorschaubilder…). Die Analyse läuft nur auf deinem Handy und löscht nichts: Danach wählst du die Kategorien, die aufgeräumt werden sollen.",
     checking: "Wird geprüft…",
+    manage: "Mit Android Speicherplatz freigeben",
+    manual: "Öffne Speicher in den Telefoneinstellungen.",
     allowAccess: "Dateizugriff erlauben",
     analysing: "Analyse läuft…",
     analyseAgain: "Erneut analysieren",

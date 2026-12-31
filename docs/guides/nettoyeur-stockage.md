@@ -37,7 +37,7 @@ implémentent la même logique et doivent rester alignés.
 
 `MANAGE_EXTERNAL_STORAGE` est déclarée dans le manifeste principal (APK des releases GitHub) et
 **retirée du build Play Store** (`android/app/src/release/AndroidManifest.xml`), où Google la
-restreint. Sur ce build, ou sous Android 11, la section est masquée. Aucune donnée ne quitte
+restreint. Sur ce build ou avant Android 11, un bouton ouvre le gestionnaire de stockage Android sans accès spécial. Aucune donnée ne quitte
 l'appareil.
 
 ## Tests

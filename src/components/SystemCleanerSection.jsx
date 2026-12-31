@@ -24,7 +24,7 @@ const SystemCleanerSection = () => {
   const refreshAccess = useCallback(() => {
     SystemCleaner.getAccessState()
       .then(setAccess)
-      .catch(() => setAccess({ supported: false, granted: false }));
+      .catch(() => setAccess({ unavailable: true }));
   }, []);
 
   useEffect(() => {
@@ -103,17 +103,34 @@ const SystemCleanerSection = () => {
     }
   };
 
-  // Build Play Store ou Android < 11 : la fonction n'existe pas, on ne montre rien.
-  if (access && !access.supported) return null;
+  if (access?.unavailable) return null;
+  if (access && !access.supported) {
+    return (
+      <section className="bg-white rounded-2xl border border-slate-100 p-4">
+        <button
+          type="button"
+          className="w-full py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
+          onClick={() => SystemCleaner.openStorageManager().catch(() =>
+            setFeedback({ type: 'error', message: t('cleaner.section.manual') })
+          )}
+        >
+          {t('cleaner.section.manage')}
+        </button>
+        {feedback && <p role="alert" className="mt-3 text-xs text-slate-600">{feedback.message}</p>}
+      </section>
+    );
+  }
 
   return (
     <section className="bg-white rounded-2xl border border-slate-100 p-4">
-      <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
-        {t('cleaner.section.title')}
-      </h2>
-      <p className="text-xs text-slate-500 mb-3">
-        {t('cleaner.section.intro')}
-      </p>
+      {access?.supported && (
+        <>
+          <h2 className="text-xs font-black uppercase tracking-wide text-slate-400 mb-2">
+            {t('cleaner.section.title')}
+          </h2>
+          <p className="text-xs text-slate-500 mb-3">{t('cleaner.section.intro')}</p>
+        </>
+      )}
 
       {access === null && (
         <div className="flex items-center gap-2 text-xs text-slate-400 py-3">

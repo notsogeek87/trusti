@@ -76,7 +76,7 @@ public class SystemCleanerPlugin extends Plugin {
     }
 
     private static boolean isSupported() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R;
+        return BuildConfig.ADVANCED_CLEANER_ENABLED && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R;
     }
 
     private static boolean hasAccess() {
@@ -91,11 +91,28 @@ public class SystemCleanerPlugin extends Plugin {
         call.resolve(result);
     }
 
+    @PluginMethod
+    public void openStorageManager(PluginCall call) {
+        for (String action : new String[] {
+            android.os.storage.StorageManager.ACTION_MANAGE_STORAGE,
+            Settings.ACTION_INTERNAL_STORAGE_SETTINGS
+        }) {
+            try {
+                getContext().startActivity(new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                call.resolve();
+                return;
+            } catch (android.content.ActivityNotFoundException | SecurityException ignored) {
+                // Certains constructeurs ne proposent que les paramètres de stockage.
+            }
+        }
+        call.reject("Gestionnaire de stockage indisponible");
+    }
+
     /** Ouvre l'écran système "Accès à tous les fichiers" ; rappeler getAccessState() au retour. */
     @PluginMethod
     public void openAccessSettings(PluginCall call) {
         if (!isSupported()) {
-            call.reject("Android 11 ou plus récent requis");
+            call.reject("Nettoyage avancé indisponible");
             return;
         }
         Intent intent = new Intent(
