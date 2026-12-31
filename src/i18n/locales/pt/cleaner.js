@@ -43,8 +43,6 @@ export default {
     title: "Limpar o armazenamento",
     intro: "Encontra os ficheiros inúteis (transferências interrompidas, temporários, miniaturas…). A análise é feita apenas no teu telemóvel e não apaga nada: depois escolhes as categorias a limpar.",
     checking: "A verificar…",
-    manage: "Libertar espaço com o Android",
-    manual: "Abre Armazenamento nas definições do telemóvel.",
     allowAccess: "Autorizar o acesso aos ficheiros",
     analysing: "A analisar…",
     analyseAgain: "Analisar de novo",
