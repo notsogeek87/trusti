@@ -43,8 +43,6 @@ export default {
     title: "Clean up storage",
     intro: "Finds useless files (interrupted downloads, temporary files, thumbnails…). The analysis runs only on your phone and deletes nothing: you then choose which categories to clean.",
     checking: "Checking…",
-    manage: "Free up space with Android",
-    manual: "Open Storage in your phone settings.",
     allowAccess: "Allow file access",
     analysing: "Analysing…",
     analyseAgain: "Analyse again",

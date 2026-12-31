@@ -1,1 +1,1 @@
-De link naar Hyperfluid staat weer bovenaan. Op kleine schermen laat de kortere tekst ruimte voor de knoppen.
+We hebben de snelkoppeling voor opschonen uit de Google Play-versie verwijderd omdat Android downloads vooraf kon selecteren voor verwijdering.

@@ -1,1 +1,1 @@
-El enlace a Hyperfluid vuelve a la cabecera. En pantallas pequeñas, el texto más corto deja espacio para los botones.
+Retiramos el acceso directo de limpieza de la versión de Google Play porque Android podía preseleccionar descargas para eliminarlas.
