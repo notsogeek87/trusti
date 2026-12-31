@@ -1,1 +1,1 @@
-Link do Hyperfluid wraca do nagłówka. Na małych ekranach krótszy tekst zostawia miejsce na przyciski.
+Usunęliśmy skrót do czyszczenia w wersji z Google Play, ponieważ Android mógł automatycznie zaznaczać pobrane pliki do usunięcia.

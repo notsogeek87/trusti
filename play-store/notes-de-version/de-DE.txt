@@ -1,1 +1,1 @@
-Der Link zu Hyperfluid ist wieder in der Kopfzeile. Auf kleinen Bildschirmen bleibt dank des kürzeren Textes Platz für die Schaltflächen.
+Wir haben die Verknüpfung zur Speicherbereinigung in der Google Play-Version entfernt, da Android Downloads zum Löschen vorauswählen konnte.

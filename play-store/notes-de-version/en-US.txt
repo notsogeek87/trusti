@@ -1,1 +1,1 @@
-The Hyperfluid link is back in the header. A shorter label leaves room for the buttons on small screens.
+We removed the cleanup shortcut from the Google Play version because Android could preselect downloads for deletion.

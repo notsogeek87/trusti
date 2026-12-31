@@ -1,1 +1,1 @@
-Il link a Hyperfluid torna nell’intestazione. Sugli schermi piccoli il testo più breve lascia spazio ai pulsanti.
+Abbiamo rimosso la scorciatoia per la pulizia dalla versione Google Play perché Android poteva preselezionare i download da eliminare.

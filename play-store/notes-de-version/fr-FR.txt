@@ -1,1 +1,1 @@
-Le lien vers Hyperfluid est de retour dans l’en-tête. Sur les petits écrans, la mention « chez Hyperfluid » laisse de la place aux boutons.
+Dans la version Google Play, nous avons retiré le raccourci de nettoyage qui ouvrait un écran Android avec des téléchargements déjà cochés.
